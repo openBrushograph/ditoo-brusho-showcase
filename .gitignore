@@ -1,0 +1,17 @@
+# PlatformIO build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+.clangd/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Editor, OS, and local logs
+.vscode/
+.DS_Store
+*.swp
+*~
+*.log
+.env

@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>openBrushograph × Divoom Ditoo — Exhibition &amp; Audio Guide</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --bg-soft: #131826;
+      --card: #181f31;
+      --card-hi: #1f283e;
+      --border: #2a3552;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --pink: #f52382;
+      --blue: #1987ff;
+      --green: #23e155;
+      --orange: #ff780f;
+      --cyan: #28dcff;
+      --yellow: #ffdc28;
+      --water: #87d7ff;
+      --red: #f53728;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 500px at 12% -5%, rgba(25, 135, 255, 0.14), transparent 60%),
+        radial-gradient(800px 450px at 90% 4%, rgba(245, 35, 130, 0.13), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 15, 23, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .brand-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .brusho-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--water) 0%, var(--pink) 25%, var(--blue) 50%, var(--green) 75%, var(--orange) 100%);
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    section {
+      margin-top: 64px;
+      scroll-margin-top: 72px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    p.lead {
+      font-size: 1.12rem;
+      color: #c8d3ee;
+      max-width: 760px;
+      margin: 0 0 22px;
+    }
+
+    p.sub {
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 780px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #dce6ff;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Hero + Interactive Simulator Split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #1665d8);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { background: var(--card-hi); }
+
+    /* Interactive Ditoo Hardware Bezel */
+    .ditoo-card {
+      background: linear-gradient(160deg, #1b2236, #111623);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .ditoo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .ditoo-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .audio-toggle.on {
+      border-color: var(--green);
+      color: #b7ffca;
+      background: rgba(35, 225, 85, 0.14);
+    }
+
+    .screen-frame {
+      background: #07090e;
+      border: 3px solid #2b344b;
+      border-radius: 16px;
+      padding: 10px;
+      width: fit-content;
+      margin: 0 auto 14px;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85);
+    }
+
+    #simCanvas {
+      display: block;
+      width: 272px;
+      height: 272px;
+      border-radius: 8px;
+      image-rendering: pixelated;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 310px;
+      margin: 0 auto 12px;
+    }
+
+    .hw-btn {
+      background: #232c44;
+      color: #f4f7ff;
+      border: 1px solid #3a476b;
+      border-bottom: 3px solid #131828;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.06s, background 0.12s;
+      text-align: center;
+      user-select: none;
+    }
+
+    .hw-btn:hover { background: #2d3856; }
+    .hw-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+    .hw-btn.lever { background: linear-gradient(180deg, #275e42, #1b432e); border-color: #369262; color: #c7ffd9; }
+    .hw-btn.sun { background: linear-gradient(180deg, #624a1c, #44320f); border-color: #b88b2e; color: #ffe99e; }
+
+    .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover, .preset-chip.active {
+      color: var(--text);
+      border-color: var(--cyan);
+      background: rgba(40, 220, 255, 0.12);
+    }
+
+    .sim-status {
+      background: #0b0e17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #d6e2ff;
+      min-height: 44px;
+    }
+
+    .sim-status strong { color: var(--yellow); }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .shot-card:hover {
+      border-color: #465a8a;
+      transform: translateY(-2px);
+    }
+
+    .shot-img-wrap {
+      background: #07090e;
+      border: 2px solid #283148;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      max-width: 184px;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .shot-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shot-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .b-cyan { background: rgba(40, 220, 255, 0.16); color: #7beaff; border: 1px solid rgba(40, 220, 255, 0.4); }
+    .b-green { background: rgba(35, 225, 85, 0.16); color: #8affaa; border: 1px solid rgba(35, 225, 85, 0.4); }
+    .b-pink { background: rgba(245, 35, 130, 0.16); color: #ff8dc2; border: 1px solid rgba(245, 35, 130, 0.4); }
+    .b-yellow { background: rgba(255, 220, 40, 0.16); color: #ffe885; border: 1px solid rgba(255, 220, 40, 0.4); }
+    .b-red { background: rgba(245, 55, 40, 0.18); color: #ff9d95; border: 1px solid rgba(245, 55, 40, 0.45); }
+    .b-grey { background: rgba(154, 167, 199, 0.14); color: #c7d1eb; border: 1px solid rgba(154, 167, 199, 0.35); }
+
+    /* System Flow Diagram */
+    .flow-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1.15fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .flow-box { grid-template-columns: 1fr; text-align: center; }
+      .flow-arrow { transform: rotate(90deg); margin: 4px auto; }
+    }
+
+    .flow-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .flow-arrow {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--cyan);
+      text-align: center;
+      font-weight: 700;
+      padding: 4px 8px;
+    }
+
+    /* Keycaps */
+    kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #232b42;
+      color: #fff;
+      border: 1px solid #414f75;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .btn-row kbd {
+      min-width: 68px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Painting Anatomy Split */
+    .anatomy {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .anatomy { grid-template-columns: 1fr; }
+    }
+
+    .anatomy img {
+      width: 100%;
+      max-width: 290px;
+      border-radius: 12px;
+      border: 3px solid #2b3550;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .legend-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .legend-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #d6e0fa;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 4px;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #141a2b;
+      color: #cdd9f8;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Quotes Grid */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .quote-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #eef3ff;
+      font-style: italic;
+    }
+
+    pre {
+      background: #090c14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: #cfe0ff;
+      margin: 10px 0 0;
+    }
+
+    code {
+      font-family: var(--mono);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: #b8e8ff;
+    }
+
+    footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 50px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dots">
+          <span style="background: var(--pink);"></span>
+          <span style="background: var(--blue);"></span>
+          <span style="background: var(--green);"></span>
+          <span style="background: var(--orange);"></span>
+        </span>
+        openBrushograph × Divoom Ditoo
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">How It Works</a>
+        <a href="#menu">10-Slot Menu</a>
+        <a href="#screens">All Screens</a>
+        <a href="#sound">Music &amp; Voices</a>
+        <a href="#versions">Versions &amp; CLI</a>
+      </nav>
+    </div>
+    <div class="brusho-bar"></div>
+  </div>
+
+  <main>
+    <!-- HERO + INTERACTIVE DITOO SIMULATOR -->
+    <div class="hero-grid">
+      <div>
+        <div class="pill-row">
+          <span class="pill"><span class="dot" style="background: var(--green);"></span>100% Offline &amp; Cloud-Free</span>
+          <span class="pill"><span class="dot" style="background: var(--cyan);"></span>16×16 Live Paint Tracker</span>
+          <span class="pill"><span class="dot" style="background: var(--pink);"></span>Chiptune Synth + 20 Voices</span>
+        </div>
+        <h1>A Watercolor Painting Robot Driven by a 16×16 Arcade Speaker</h1>
+        <p class="lead">
+          No laptop, no cloud login, no phone app. An ESP32 links the <strong>openBrushograph ("mikro")</strong>
+          watercolor plotter to a <strong>Divoom Ditoo</strong> pixel-art Bluetooth speaker — turning its tiny joystick
+          lever and keys into a standalone gallery controller that draws, sings, and talks in 7 languages.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#menu">Explore the 10-Slot Menu</a>
+          <a class="btn-ghost" href="#sound">See Music &amp; Voices</a>
+        </div>
+      </div>
+
+      <!-- Interactive Mini-Ditoo Simulator -->
+      <div class="ditoo-card" id="simulator">
+        <div class="ditoo-header">
+          <span class="ditoo-title">Try the Ditoo UI Live</span>
+          <button type="button" class="audio-toggle" id="audioBtn">Browser Sound: OFF</button>
+        </div>
+
+        <div class="screen-frame">
+          <canvas id="simCanvas" width="272" height="272"></canvas>
+        </div>
+
+        <div class="sim-controls">
+          <button type="button" class="hw-btn" data-act="prev">◀ Prev</button>
+          <button type="button" class="hw-btn lever" data-act="lever">● Lever</button>
+          <button type="button" class="hw-btn" data-act="next">Next ▶</button>
+          <button type="button" class="hw-btn" data-act="voldown">− Vol</button>
+          <button type="button" class="hw-btn sun" data-act="sun">☼ Sun</button>
+          <button type="button" class="hw-btn" data-act="volup">+ Vol</button>
+        </div>
+
+        <div class="sim-presets">
+          <button type="button" class="preset-chip active" data-mode="menu">Menu</button>
+          <button type="button" class="preset-chip" data-mode="paint">Demo Painting</button>
+          <button type="button" class="preset-chip" data-mode="pause">Paused</button>
+          <button type="button" class="preset-chip" data-mode="stop">Stop 5s</button>
+          <button type="button" class="preset-chip" data-mode="done">Done</button>
+          <button type="button" class="preset-chip" data-mode="alarm">Alarm</button>
+        </div>
+
+        <div class="sim-status" id="simStatus">
+          <strong>MENU Slot #1 (RandenTree):</strong> Use ◀/▶ to browse, ● Lever to launch, or ☼ Sun to preview the G-code blueprint.
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW / HOW IT WORKS -->
+    <section id="overview">
+      <h2>How It Works (3 Boxes, Zero Cloud)</h2>
+      <p class="sub">
+        Power on the Brushograph, ESP32 Dev Board, and Classic Ditoo. Everything connects automatically over local Wi-Fi and Classic Bluetooth.
+      </p>
+
+      <div class="flow-box">
+        <div class="flow-node">
+          <h3>🎨 openBrushograph "mikro"</h3>
+          <p class="shot-desc">
+            Runs stock FluidNC CNC firmware and serves its own Wi-Fi hotspot (<code>mikro</code> / <code>12345678</code> at <code>192.168.0.1</code>) with G-code paintings on its SD card.
+          </p>
+        </div>
+
+        <div class="flow-arrow">
+          Wi-Fi STA<br />
+          Telnet :23 (status &amp; run)<br />
+          HTTP :80 (preview)<br />
+          ◄──────────►
+        </div>
+
+        <div class="flow-node" style="border-color: rgba(40, 220, 255, 0.45);">
+          <h3>🧠 ESP32 Dev Board</h3>
+          <p class="shot-desc">
+            The brain in the middle: polls <code>X/Y/Z</code> coordinates, runs the 12-step homing sequence, renders live 16×16 pixel frames, synthesizes arcade SFX + brush music, and streams 20 compressed voice clips.
+          </p>
+        </div>
+
+        <div class="flow-arrow">
+          Classic BT (11:75:58:24:6E:39)<br />
+          SPP Ch.1: 12.5 FPS pixels<br />
+          AVRCP+SPP: hardware keys<br />
+          A2DP: 44.1 kHz audio<br />
+          ◄──────────►
+        </div>
+
+        <div class="flow-node">
+          <h3>🕹️ Divoom Ditoo Speaker</h3>
+          <p class="shot-desc">
+            Acts as both the <strong>arcade control panel</strong> (Lever, ◀, ▶, ☼, +, −), the <strong>16×16 live canvas</strong>, and the <strong>loudspeaker</strong> for music &amp; multilingual voices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-SLOT MENU & CONTROLS -->
+    <section id="menu">
+      <h2>The 10-Slot Arcade Menu &amp; Button Controls</h2>
+      <p class="sub">
+        You never need a phone or laptop during an exhibition. Browse <strong>7 curated Brushograph paintings</strong> plus <strong>Home, Auto-Loop, and Sonify</strong> right from the Ditoo.
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <h3>In Menu (10 Slots)</h3>
+          <div class="btn-row"><kbd>◀ / ▶</kbd><span>Browse the 10 carousel tiles (7 painting dots + gap + 3 control dots at the bottom).</span></div>
+          <div class="btn-row"><kbd>LEVER</kbd><span>Launch painting (#1–#7), run 12-step Home (#8), toggle Auto-Loop (#9), or cycle Sonify mode (#10).</span></div>
+          <div class="btn-row"><kbd>☼ SUN</kbd><span>On #1–#7: toggle real cyan G-code blueprint preview. On #8–#10: speak a random funny TTS quote!</span></div>
+          <div class="btn-row"><kbd>+ / −</kbd><span>Step Ditoo speaker volume (keeps LEDs bright) with quick meter bar.</span></div>
+        </div>
+
+        <div class="card">
+          <h3>While Painting</h3>
+          <div class="btn-row"><kbd>LEVER</kbd><span><strong>Pause (<code>!</code>) / Resume (<code>~</code>)</strong> safely mid-stroke while preserving the painted pixel trail.</span></div>
+          <div class="btn-row"><kbd>☼ SUN ×2</kbd><span>Tap once to arm a 5-second countdown (red ■); tap again within 5 s to <strong>Stop &amp; Home</strong> back to Menu.</span></div>
+          <div class="btn-row"><kbd>◀ / ▶</kbd><span>Safe 1.5 s <strong>Info Peek</strong> flashing the current painting icon &amp; number without interrupting motion.</span></div>
+          <div class="btn-row"><kbd>+ / −</kbd><span>Adjust speaker volume on the fly.</span></div>
+        </div>
+
+        <div class="card">
+          <h3>In Alarm / Done</h3>
+          <div class="btn-row"><kbd>LEVER</kbd><span>In <code>ALARM</code>: sends FluidNC <code>$X</code> unlock. In <code>DONE</code>: launches next queued painting.</span></div>
+          <div class="btn-row"><kbd>☼ SUN</kbd><span>In <code>ALARM</code>: also sends <code>$X</code> unlock.</span></div>
+          <div class="btn-row"><kbd>AUTO-LOOP</kbd><span>Off at boot for motor safety. Toggle Slot #9 ON for hands-free 25 s cooldown gallery looping.</span></div>
+        </div>
+      </div>
+
+      <h3>All 10 Menu Slots (Real 16×16 Matrix Screenshots)</h3>
+      <p class="sub">
+        Row <code>y=15</code> shows all 10 slots (7 left dots for paintings #1–#7, gap, 3 cyan dots for Home / Auto-Loop / Sonify), or turns into a green countdown bar when Auto-Loop is ON.
+      </p>
+
+      <div class="grid-gallery">
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/03_menu_1_randentree.png" alt="Menu Slot 1 RandenTree" /></div>
+          <div class="shot-title">Slot 1: RandenTree <span class="badge b-green">#1</span></div>
+          <p class="shot-desc">Pull <strong>Lever</strong> to home and paint <code>/RandenTree_mikro.gcode</code>. Press <strong>☼</strong> to toggle blueprint view.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/06_menu_blueprint.png" alt="Menu Slot 1 Blueprint Preview" /></div>
+          <div class="shot-title">Blueprint Mode <span class="badge b-cyan">☼ View</span></div>
+          <p class="shot-desc">Pressing <strong>☼</strong> on any painting #1–#7 shows its real G-code path fetched over HTTP, plus the 5 paint pots.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/04_menu_2_ebuka.png" alt="Menu Slot 2 Ebuka" /></div>
+          <div class="shot-title">Slot 2: Ebuka <span class="badge b-pink">#2</span></div>
+          <p class="shot-desc">Geometric portrait painting (<code>/ebuka.gcode</code>). Green corner dot blinks ready when Mikro is online.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/05_menu_3_flower.png" alt="Menu Slot 3 Flower" /></div>
+          <div class="shot-title">Slot 3: Flower <span class="badge b-pink">#3</span></div>
+          <p class="shot-desc">Botanical blossom (<code>/flower.gcode</code>). Next painting automatically cues after each completion.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/05b_menu_4_nam.png" alt="Menu Slot 4 Nam" /></div>
+          <div class="shot-title">Slot 4: Nam <span class="badge b-red">#4</span></div>
+          <p class="shot-desc">Ink-stamp seal &amp; wave icon for <code>/nam.gcode</code> (85 KB).</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/05c_menu_5_dusjagr_quad.png" alt="Menu Slot 5 DusjagrQuad" /></div>
+          <div class="shot-title">Slot 5: DusjagrQuad <span class="badge b-yellow">#5</span></div>
+          <p class="shot-desc">4-quadrant Brusho composition for <code>/dusjagr_quad_processed.gcode</code> (1.36 MB).</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/05d_menu_6_tesla_sig.png" alt="Menu Slot 6 TeslaSig" /></div>
+          <div class="shot-title">Slot 6: TeslaSig <span class="badge b-cyan">#6</span></div>
+          <p class="shot-desc">High-voltage lightning emblem for <code>/tesla_sig_bl.gcode</code> (24.8 KB).</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/05e_menu_7_ribbon.png" alt="Menu Slot 7 GenRibbon" /></div>
+          <div class="shot-title">Slot 7: GenRibbon <span class="badge b-pink">#7</span></div>
+          <p class="shot-desc">Multi-band S-curve watercolor ribbon for <code>/generative_ribbon.gcode</code> (265 KB).</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/07_menu_4_home.png" alt="Menu Slot 8 Home" /></div>
+          <div class="shot-title">Slot 8: Home <span class="badge b-cyan">12-Step</span></div>
+          <p class="shot-desc">Pull <strong>Lever</strong> to run the exact 12-step Mikro calibration sequence without starting a painting. Press <strong>☼</strong> for a random quote!</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/08_menu_5_autoloop.png" alt="Menu Slot 9 Auto-Loop" /></div>
+          <div class="shot-title">Slot 9: Auto-Loop <span class="badge b-green">Exhibition</span></div>
+          <p class="shot-desc">Pull <strong>Lever</strong> to toggle unattended looping ON (green, shows bottom cooldown bar) or OFF (amber).</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/09_menu_6_sonify_pent.png" alt="Menu Slot 10 Sonify Pentatonic" /></div>
+          <div class="shot-title">Slot 10: Pentatonic <span class="badge b-green">♫ Mode 1</span></div>
+          <p class="shot-desc">Cyan musical note + green dot: musical pot-tuned pentatonic scales &amp; water bubbles while painting.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/10_menu_6_sonify_raw.png" alt="Menu Slot 10 Sonify Raw XYZ" /></div>
+          <div class="shot-title">Slot 10: Raw XYZ <span class="badge b-yellow">♫ Mode 2</span></div>
+          <p class="shot-desc">Magenta note + yellow dot: unquantized <code>220–880 Hz</code> pitch &amp; harmonic interval tracking raw CNC coordinates.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/11_menu_6_sonify_off.png" alt="Menu Slot 10 Sonify Off" /></div>
+          <div class="shot-title">Slot 10: Sonify OFF <span class="badge b-red">♫ Mode 0</span></div>
+          <p class="shot-desc">Grey note + red dot: mutes continuous painting synth while keeping UI arcade clicks &amp; TTS voices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL VISUALIZATION SCREENS -->
+    <section id="screens">
+      <h2>Every Screen Explained (Live Machine States)</h2>
+      <p class="sub">
+        The Ditoo never plays random idle screensavers — every pixel reflects real telemetry from the Brushograph.
+      </p>
+
+      <div class="grid-gallery">
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/01_boot.png" alt="Boot Splash" /></div>
+          <div class="shot-title">Boot Splash <span class="badge b-cyan">4s</span></div>
+          <p class="shot-desc">Brushograph <strong>B</strong> sweeps on with the 4-pot color stripe and bottom <code>BT | Wi-Fi | CNC</code> status blocks.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/02_connect.png" alt="Connecting Dashboard" /></div>
+          <div class="shot-title">Connect Status <span class="badge b-yellow">Waiting</span></div>
+          <p class="shot-desc">Shown if Mikro Wi-Fi or Telnet <code>:23</code> drops — amber/cyan radar arcs above the 3-stage connection bar.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/12_launch.png" alt="Launch Splash" /></div>
+          <div class="shot-title">Launch Flash <span class="badge b-green">Go ►</span></div>
+          <p class="shot-desc">1.2 s confirmation flash showing the painting number and green play triangle right as homing begins.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/13_homing.png" alt="Homing Screen" /></div>
+          <div class="shot-title">Homing <span class="badge b-cyan">12-Step</span></div>
+          <p class="shot-desc">Navy <code>H</code> with animated arrows toward <code>(X0,Y0)</code>, white gantry dot, and yellow step progress bar.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/15_paused.png" alt="Paused Screen" /></div>
+          <div class="shot-title">Paused <span class="badge b-yellow">Hold !</span></div>
+          <p class="shot-desc">Triggered by <strong>Lever</strong> mid-painting. Keeps the green SD progress bar and painted trail intact until resumed.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/16_stop_confirm.png" alt="Stop Confirm Overlay" /></div>
+          <div class="shot-title">Stop Confirm <span class="badge b-red">5s ☼ ×2</span></div>
+          <p class="shot-desc">First <strong>☼</strong> tap starts a 5..1 countdown. Second tap stops SD execution, runs Home, and returns to Menu.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/17_done.png" alt="Done Checkmark" /></div>
+          <div class="shot-title">Done <span class="badge b-green">✓ 3.5s</span></div>
+          <p class="shot-desc">Celebrates completion with a victory fanfare + voice quote before advancing the queue to the next artwork.</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/18_alarm.png" alt="Alarm Screen" /></div>
+          <div class="shot-title">Alarm <span class="badge b-red">! Lock</span></div>
+          <p class="shot-desc">Flashes red if FluidNC enters <code>ALARM</code>. Pull <strong>Lever</strong> or tap <strong>☼</strong> to send <code>$X</code> unlock.</p>
+        </div>
+      </div>
+
+      <!-- Anatomy of Live Painting Screen -->
+      <div class="anatomy">
+        <img src="screenshots/14_painting.png" alt="Anatomy of Live Painting Screen" />
+        <div>
+          <h3>Anatomy of the Live Painting Screen</h3>
+          <p class="sub" style="margin-bottom: 14px;">
+            Maps Mikro's physical <code>64 × 105 mm</code> canvas (paper <code>Y: 15..105 mm</code>, bottom paint tray <code>Y &lt; 15 mm</code>) onto the 14×13 LED canvas in real time:
+          </p>
+          <ul class="legend-list">
+            <li><span class="swatch" style="background: #2a2a30;"></span><span><strong>Dark-Grey Blueprint Layer:</strong> Pre-loaded HTTP G-code strokes show what hasn't been painted yet.</span></li>
+            <li><span class="swatch" style="background: #f52382;"></span><span><strong>Multi-Color Trail:</strong> Each stroke turns the color of the last dipped paint pot (C1–C4).</span></li>
+            <li><span class="swatch" style="background: #ff780f;"></span><span><strong>Row 14 Palette Tray:</strong> 5 color pots along the bottom; the currently loaded pot widens from 1 px to <strong>2 px</strong>.</span></li>
+            <li><span class="swatch" style="background: #fff53c;"></span><span><strong>Live Brush Tip:</strong> Bright yellow when pressed down on paper or dipping; crisp white when lifted.</span></li>
+            <li><span class="swatch" style="background: #23e155;"></span><span><strong>Top-Left Dot &amp; Row 15 Bar:</strong> Pulsing green RUN corner LED + live SD file completion bar.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC, SONIFICATION & MULTILINGUAL VOICES -->
+    <section id="sound">
+      <h2>The Music, Sonification &amp; Funny Voices</h2>
+      <p class="sub">
+        Everything is synthesized or decoded on the ESP32 in real time at <strong>44.1 kHz stereo PCM</strong> and streamed over Classic Bluetooth A2DP straight into the Ditoo speaker — no external MP3 player or server required.
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <span class="badge b-yellow">Layer 1</span>
+          <h3 style="margin-top: 8px;">Retro C64 / Arcade UI SFX</h3>
+          <p class="shot-desc">
+            Zero-flash integer oscillators (25% pulse, triangle, square, saw, LFSR noise) with smooth 3 ms envelopes:
+            power-on arpeggio, menu navigation blips, coin-start Launch fanfare, retro Pause chime, warning double-beep,
+            victory jingle, and alarm klaxon.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge b-cyan">Layer 2</span>
+          <h3 style="margin-top: 8px;">Live Brushograph Sonification</h3>
+          <p class="shot-desc">
+            Tracks live <code>(X, Y, Z)</code> gantry position, XY velocity, and which paint pot the brush visited.
+            Includes gentle bristle-friction texture when drawing, rising bubble droplets in the water cup,
+            and ducks softly underneath UI clicks or voices.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge b-pink">Layer 3</span>
+          <h3 style="margin-top: 8px;">20 Multilingual TTS Voices</h3>
+          <p class="shot-desc">
+            457 KB of 11,025 Hz 4-bit IMA-ADPCM voice clips pre-generated from Piper neural TTS + <code>espeak-ng</code>,
+            spanning Slovenian-accented Slavoj Žižek (with nasal sniff!), German, Finnish, Indonesian, Spanish, French, and Latin.
+          </p>
+        </div>
+      </div>
+
+      <h3>5-Pot Musical Palette (Pentatonic &amp; Water Mapping)</h3>
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Pot</th>
+              <th>Tray Color &amp; X Zone</th>
+              <th>Musical Scale &amp; Timbre (Mode 1)</th>
+              <th>2-Note Dip Chime</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Water</strong></td>
+              <td><span class="dot" style="background: var(--water);"></span> Icy Blue &nbsp;<code>X &lt; 9 mm</code></td>
+              <td>Soft filtered LFSR water-wash noise + crystal triangle shimmer + rising bubble droplets (<code>550 → 1150 Hz</code>)</td>
+              <td><code>E5 → B5</code></td>
+            </tr>
+            <tr>
+              <td><strong>Pot C1</strong></td>
+              <td><span class="dot" style="background: var(--pink);"></span> Magenta-Red &nbsp;<code>X 9–25 mm</code></td>
+              <td><strong>D-minor pentatonic</strong> (<code>D4..A5</code>), warm triangle + 0.5× pulse25 sub-harmonic</td>
+              <td><code>D4 → A4</code></td>
+            </tr>
+            <tr>
+              <td><strong>Pot C2</strong></td>
+              <td><span class="dot" style="background: var(--blue);"></span> Electric Blue &nbsp;<code>X 25–41 mm</code></td>
+              <td><strong>G-major pentatonic</strong> (<code>G4..B5</code>), airy triangle + 1.5× fifth shimmer</td>
+              <td><code>G4 → D5</code></td>
+            </tr>
+            <tr>
+              <td><strong>Pot C3</strong></td>
+              <td><span class="dot" style="background: var(--green);"></span> Emerald Green &nbsp;<code>X 41–56 mm</code></td>
+              <td><strong>C-Lydian</strong> (<code>C4..C5</code>), liquid triangle + 1.5× fifth + 5 Hz vibrato</td>
+              <td><code>C4 → G4</code></td>
+            </tr>
+            <tr>
+              <td><strong>Pot C4</strong></td>
+              <td><span class="dot" style="background: var(--orange);"></span> Vivid Orange &nbsp;<code>X ≥ 56 mm</code></td>
+              <td><strong>A-minor high</strong> (<code>A4..E6</code>), bright 25% pulse + 2.0× octave shimmer</td>
+              <td><code>A4 → E5</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>20 Multilingual Statements (Press ☼ on Slots 8–10 Anytime!)</h3>
+      <p class="sub">
+        Triggered automatically on showcase milestones (28 s cooldown between pot dips so it stays witty, never spammy), or on demand via <strong>☼</strong> / <code>say random</code>.
+      </p>
+
+      <div class="quote-grid">
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-green">Boot</span><span>Žižek EN-SI · 4.06s</span></div>
+          <p class="quote-text">"My God, pure ideology! The Brushograph is awake, and so on!"</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-green">Boot</span><span>German · deep · 6.40s</span></div>
+          <p class="quote-text">"Achtung! Der offene Pinsel-Roboter erwacht aus Wasser, Pigment und lokalem Code."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-green">Boot</span><span>Indonesian · radio · 6.08s</span></div>
+          <p class="quote-text">"Selamat datang! Robot kuas terbuka sudah bangun, tanpa awan, seratus persen lokal!"</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-cyan">Launch</span><span>Žižek EN-SI · 4.23s</span></div>
+          <p class="quote-text">"Precisely! This is not a printer, this is the true Lacanian brush, and so on!"</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-cyan">Launch</span><span>Finnish · cavern · 5.51s</span></div>
+          <p class="quote-text">"Maalaus alkaa! Pieni sivellin tanssii paperilla ilman pilveä."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-cyan">Launch</span><span>German · clean · 4.95s</span></div>
+          <p class="quote-text">"Pinsel runter! Die Farbe fließt, kein Algorithmus aus Kalifornien darf zuschauen."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-cyan">Launch</span><span>Spanish · radio · 4.07s</span></div>
+          <p class="quote-text">"Fuego en el pincel! Pintura libre y radical en marcha!"</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-grey">Home</span><span>German · radio · 2.98s</span></div>
+          <p class="quote-text">"Kalibrierung läuft. Zurück zum Nullpunkt, mein Freund."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-grey">Home</span><span>Indonesian · clean · 4.18s</span></div>
+          <p class="quote-text">"Kembali ke titik nol! Kalibrasi mesin kuas sedang berjalan."</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-cyan">Water Dip</span><span>German · flange · 2.45s</span></div>
+          <p class="quote-text">"Bruce Lee sagte: Sei wie Wasser, mein Freund!"</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-cyan">Water Dip</span><span>Finnish · sprite · 3.05s</span></div>
+          <p class="quote-text">"Vettä siveltimelle! Puhdasta ja märkää."</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-pink">Color Dip</span><span>Žižek EN-SI · 3.53s</span></div>
+          <p class="quote-text">"Aha! More pigment! Pure materiality, and so on!"</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-pink">Color Dip</span><span>French · whisper · 3.97s</span></div>
+          <p class="quote-text">"Un peu plus de couleur. La machine locale murmure sur le papier."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-pink">Color Dip</span><span>Latin · croak · 5.03s</span></div>
+          <p class="quote-text">"Ex pigmento et aqua, ars mechanica nascitur."</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-yellow">Pause</span><span>German · deep · 4.26s</span></div>
+          <p class="quote-text">"Es tut mir leid, Dave. Der Pinsel macht kurz Pause."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-yellow">Pause</span><span>Indonesian · cavern · 3.39s</span></div>
+          <p class="quote-text">"Berhenti sejenak. Dengarkan napas mesin lokal."</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-green">Done</span><span>Žižek EN-SI · 4.98s</span></div>
+          <p class="quote-text">"My God, what a masterpiece! No API key, just ink and paper, and so on!"</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-green">Done</span><span>German · clean · 4.58s</span></div>
+          <p class="quote-text">"Fertig gemalt! Ein echtes Meisterwerk aus Erde, Wasser und offenem Code."</p>
+        </div>
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-green">Done</span><span>Finnish · clean · 4.31s</span></div>
+          <p class="quote-text">"Valmis! Taideteos on syntynyt ilman internetiä."</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-meta"><span class="badge b-red">Stop</span><span>German · radio · 2.89s</span></div>
+          <p class="quote-text">"Abbruch bestätigt! Der Pinsel fährt sicher nach Hause."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERSIONS & CLI -->
+    <section id="versions">
+      <h2>Hardware Versions &amp; Quick Serial CLI</h2>
+      <p class="sub">
+        Three independent PlatformIO firmwares live side by side so every board &amp; showcase configuration stays reproducible.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: 20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Directory</th>
+              <th>Board &amp; Port</th>
+              <th>Ditoo Link</th>
+              <th>Features</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>firmware/</code></td>
+              <td>ESP32-S3 (<code>/dev/ttyACM0</code>)</td>
+              <td>DitooPro BLE GATT (<code>FE EF AA 55</code>)</td>
+              <td>Visual live tracker + 5 s <code>☼</code> selector &amp; Stop-confirm</td>
+            </tr>
+            <tr>
+              <td><code>firmware_esp32_classic/</code></td>
+              <td>ESP32 Dev (<code>/dev/ttyUSB0</code>)</td>
+              <td>Classic Ditoo SPP + AVRCP + A2DP</td>
+              <td>5-slot arcade menu + Retro C64 UI SFX (Option 1 saved)</td>
+            </tr>
+            <tr>
+              <td><code>firmware_esp32_classic_sonify/</code></td>
+              <td>ESP32 Dev (<code>/dev/ttyUSB0</code>)</td>
+              <td>Classic Ditoo SPP + AVRCP + A2DP</td>
+              <td><strong>Full Edition:</strong> 10-slot menu (7 paintings), Arcade SFX, Live Sonification (<code>♫</code>) &amp; 20 TTS Voices</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Flash &amp; Monitor (Full Edition)</h3>
+          <pre>pio run -d firmware_esp32_classic_sonify -t upload
+pio device monitor -d firmware_esp32_classic_sonify</pre>
+        </div>
+        <div class="card">
+          <h3>Safe Audio &amp; Test Commands (No Motor Motion)</h3>
+          <pre>sonify demo       # 12s simulated watercolor soundscape
+sonify mode 1     # 0=OFF, 1=PENTATONIC, 2=RAW_XYZ
+say random        # speak one of the 20 TTS statements
+say list          # print all 20 embedded voice clips
+sfx launch        # audition retro arcade UI effects
+audio gain 65     # tune SFX, sonify gain, voice gain
+dry on            # test physical buttons with motors locked</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>openBrushograph × Divoom Ditoo Showcase</strong> · Built for local, offline robotic painting &amp; playful sound.</span>
+    <span>Project docs · <code>docs/index.html</code></span>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("simCanvas");
+      const ctx = canvas.getContext("2d");
+      const statusEl = document.getElementById("simStatus");
+      const audioBtn = document.getElementById("audioBtn");
+
+      const POT_COLORS = {
+        1: [135, 215, 255],
+        2: [245, 35, 130],
+        3: [25, 135, 255],
+        4: [35, 225, 85],
+        5: [255, 120, 15],
+      };
+
+      const DIGITS = [
+        [0b010, 0b110, 0b010, 0b010, 0b111],
+        [0b111, 0b001, 0b111, 0b100, 0b111],
+        [0b111, 0b001, 0b111, 0b001, 0b111],
+        [0b101, 0b101, 0b111, 0b001, 0b001],
+        [0b111, 0b100, 0b111, 0b001, 0b111],
+        [0b111, 0b100, 0b111, 0b101, 0b111],
+        [0b111, 0b001, 0b010, 0b010, 0b010],
+        [0b111, 0b101, 0b111, 0b101, 0b111],
+        [0b111, 0b101, 0b111, 0b001, 0b111],
+      ];
+
+      const TREE_MASK = [
+        "................",
+        "......####......",
+        "....########....",
+        "...###.##.###...",
+        "..############..",
+        "..##.######.##..",
+        "...##########...",
+        "....########....",
+        "......####......",
+        ".......##.......",
+        "......####......",
+        ".......##.......",
+        ".....######.....",
+        "....###..###....",
+        "................",
+        "................",
+      ];
+
+      const PAINT_PATH = [
+        [4, 2, 11], [4, 2, 12], [4, 3, 12], [4, 4, 12], [4, 4, 11],
+        [3, 5, 8], [3, 6, 8], [3, 7, 8], [3, 8, 8], [3, 5, 7], [3, 7, 7],
+        [2, 4, 5], [2, 5, 5], [2, 6, 5], [2, 7, 5], [2, 8, 5], [2, 9, 5],
+        [5, 6, 3], [5, 7, 3], [5, 8, 3], [5, 7, 2], [5, 8, 2], [5, 9, 3]
+      ];
+
+      const state = {
+        mode: "menu",
+        slot: 0,
+        blueprint: false,
+        autoLoop: false,
+        sonifyMode: 1,
+        vol: 75,
+        overlayUntil: 0,
+        peekUntil: 0,
+        stopSecs: 5,
+        step: 0,
+        paintTick: 0,
+        audioOn: false,
+        actx: null,
+      };
+
+      const SLOT_NAMES = [
+        "#1 RandenTree",
+        "#2 Ebuka",
+        "#3 Flower",
+        "#4 Nam",
+        "#5 DusjagrQuad",
+        "#6 TeslaSig",
+        "#7 GenRibbon",
+        "#8 HOME (12-step)",
+        "#9 AUTO-LOOP",
+        "#10 SONIFY ♫",
+      ];
+
+      const SONIFY_NAMES = ["OFF", "PENTATONIC", "RAW_XYZ"];
+
+      function setStatus(title, body) {
+        statusEl.innerHTML = "<strong>" + title + ":</strong> " + body;
+      }
+
+      function playBlip(freqs, durMs) {
+        if (!state.audioOn) return;
+        try {
+          if (!state.actx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            state.actx = new AC();
+          }
+          const ac = state.actx;
+          if (ac.state === "suspended") ac.resume();
+          const now = ac.currentTime;
+          freqs.forEach((f, idx) => {
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = f;
+            const t0 = now + idx * (durMs / 1000);
+            g.gain.setValueAtTime(0.001, t0);
+            g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + durMs / 1000);
+            osc.connect(g);
+            g.connect(ac.destination);
+            osc.start(t0);
+            osc.stop(t0 + durMs / 1000 + 0.02);
+          });
+        } catch (e) {
+          // Ignore browser audio autoplay restrictions
+        }
+      }
+
+      function makeBuf() {
+        const arr = new Array(256);
+        for (let i = 0; i < 256; i++) arr[i] = [0, 0, 0];
+        return arr;
+      }
+
+      function px(buf, x, y, r, g, b) {
+        if (x >= 0 && x < 16 && y >= 0 && y < 16) buf[y * 16 + x] = [r, g, b];
+      }
+
+      function clr(buf, r, g, b) {
+        for (let i = 0; i < 256; i++) buf[i] = [r, g, b];
+      }
+
+      function rect(buf, x0, y0, x1, y1, r, g, b) {
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) px(buf, x, y, r, g, b);
+      }
+
+      function border(buf, r, g, b) {
+        for (let i = 0; i < 16; i++) {
+          px(buf, i, 0, r, g, b);
+          px(buf, i, 15, r, g, b);
+          px(buf, 0, i, r, g, b);
+          px(buf, 15, i, r, g, b);
+        }
+      }
+
+      function digit(buf, ox, oy, d1, r, g, b) {
+        const d = Math.max(1, Math.min(9, d1)) - 1;
+        for (let row = 0; row < 5; row++) {
+          for (let col = 0; col < 3; col++) {
+            if (DIGITS[d][row] & (1 << (2 - col))) px(buf, ox + col, oy + row, r, g, b);
+          }
+        }
+      }
+
+      function paintIcon(buf, idx) {
+        idx = ((idx % 7) + 7) % 7;
+        if (idx === 0) {
+          clr(buf, 4, 12, 6);
+          rect(buf, 0, 14, 15, 15, 24, 58, 22);
+          rect(buf, 3, 13, 12, 13, 24, 58, 22);
+          rect(buf, 7, 9, 8, 14, 120, 65, 25);
+          px(buf, 6, 14, 120, 65, 25);
+          px(buf, 9, 14, 120, 65, 25);
+          rect(buf, 3, 5, 12, 10, 15, 110, 45);
+          rect(buf, 5, 2, 10, 11, 15, 110, 45);
+          rect(buf, 4, 4, 11, 9, 35, 175, 65);
+          rect(buf, 6, 2, 9, 10, 35, 175, 65);
+          rect(buf, 5, 3, 9, 5, 95, 235, 95);
+          rect(buf, 7, 2, 8, 3, 95, 235, 95);
+          px(buf, 5, 7, 95, 235, 95);
+          px(buf, 10, 6, 95, 235, 95);
+        } else if (idx === 1) {
+          clr(buf, 8, 4, 22);
+          rect(buf, 3, 2, 12, 11, 30, 18, 70);
+          rect(buf, 4, 1, 11, 2, 230, 35, 165);
+          rect(buf, 4, 4, 11, 12, 0, 175, 220);
+          rect(buf, 5, 13, 10, 14, 0, 175, 220);
+          rect(buf, 4, 8, 5, 10, 230, 35, 165);
+          rect(buf, 10, 8, 11, 10, 230, 35, 165);
+          rect(buf, 7, 4, 8, 9, 250, 200, 30);
+          px(buf, 5, 6, 245, 240, 225);
+          px(buf, 6, 6, 245, 240, 225);
+          px(buf, 9, 6, 245, 240, 225);
+          px(buf, 10, 6, 245, 240, 225);
+          rect(buf, 6, 11, 9, 11, 245, 240, 225);
+        } else if (idx === 2) {
+          clr(buf, 4, 8, 20);
+          rect(buf, 7, 9, 8, 14, 30, 175, 70);
+          rect(buf, 4, 11, 6, 12, 30, 175, 70);
+          px(buf, 5, 11, 80, 225, 100);
+          rect(buf, 9, 10, 11, 11, 30, 175, 70);
+          px(buf, 10, 10, 80, 225, 100);
+          rect(buf, 5, 2, 10, 9, 225, 35, 145);
+          rect(buf, 3, 4, 12, 7, 225, 35, 145);
+          rect(buf, 6, 1, 9, 2, 255, 120, 195);
+          rect(buf, 6, 9, 9, 10, 255, 120, 195);
+          rect(buf, 3, 5, 4, 6, 255, 120, 195);
+          rect(buf, 11, 5, 12, 6, 255, 120, 195);
+          rect(buf, 7, 5, 8, 6, 255, 215, 25);
+        } else if (idx === 3) {
+          clr(buf, 16, 6, 12);
+          rect(buf, 3, 3, 12, 12, 215, 40, 55);
+          px(buf, 3, 3, 255, 210, 45);
+          px(buf, 12, 3, 255, 210, 45);
+          px(buf, 3, 12, 255, 210, 45);
+          px(buf, 12, 12, 255, 210, 45);
+          rect(buf, 5, 5, 5, 10, 245, 240, 225);
+          rect(buf, 10, 5, 10, 10, 245, 240, 225);
+          px(buf, 6, 6, 245, 240, 225);
+          px(buf, 7, 7, 245, 240, 225);
+          px(buf, 8, 8, 245, 240, 225);
+          px(buf, 9, 9, 245, 240, 225);
+          rect(buf, 3, 13, 12, 13, 40, 195, 220);
+          px(buf, 5, 14, 40, 195, 220);
+          px(buf, 10, 14, 40, 195, 220);
+        } else if (idx === 4) {
+          clr(buf, 8, 10, 18);
+          rect(buf, 2, 2, 6, 6, 245, 35, 130);
+          rect(buf, 9, 2, 13, 6, 25, 135, 255);
+          rect(buf, 2, 9, 6, 13, 35, 225, 85);
+          rect(buf, 9, 9, 13, 13, 255, 120, 15);
+          rect(buf, 7, 7, 8, 8, 255, 235, 60);
+        } else if (idx === 5) {
+          clr(buf, 6, 8, 28);
+          rect(buf, 6, 3, 10, 11, 20, 95, 220);
+          px(buf, 10, 1, 255, 230, 40);
+          px(buf, 9, 2, 255, 230, 40); px(buf, 10, 2, 255, 230, 40);
+          px(buf, 8, 3, 255, 230, 40); px(buf, 9, 3, 255, 230, 40);
+          px(buf, 7, 4, 255, 230, 40); px(buf, 8, 4, 255, 230, 40);
+          px(buf, 6, 5, 255, 230, 40); px(buf, 7, 5, 255, 230, 40);
+          rect(buf, 6, 6, 10, 7, 255, 230, 40);
+          px(buf, 8, 8, 255, 230, 40); px(buf, 9, 8, 255, 230, 40);
+          px(buf, 7, 9, 255, 230, 40); px(buf, 8, 9, 255, 230, 40);
+          px(buf, 6, 10, 255, 230, 40); px(buf, 7, 10, 255, 230, 40);
+          px(buf, 6, 11, 255, 230, 40); px(buf, 7, 11, 255, 230, 40);
+          px(buf, 5, 12, 255, 230, 40); px(buf, 6, 12, 255, 230, 40);
+          px(buf, 5, 13, 255, 230, 40);
+          px(buf, 5, 14, 255, 230, 40);
+          px(buf, 9, 2, 240, 250, 255);
+          px(buf, 8, 4, 240, 250, 255);
+          px(buf, 7, 6, 240, 250, 255);
+          px(buf, 9, 7, 240, 250, 255);
+          px(buf, 8, 9, 240, 250, 255);
+          px(buf, 6, 12, 240, 250, 255);
+          px(buf, 3, 4, 40, 220, 255);
+          px(buf, 12, 11, 40, 220, 255);
+        } else {
+          clr(buf, 6, 12, 22);
+          rect(buf, 4, 1, 9, 2, 40, 220, 255);
+          rect(buf, 7, 3, 11, 4, 25, 135, 255);
+          rect(buf, 9, 5, 12, 5, 25, 135, 255);
+          rect(buf, 7, 6, 11, 7, 245, 35, 130);
+          rect(buf, 4, 8, 9, 9, 245, 35, 130);
+          rect(buf, 3, 10, 7, 11, 255, 120, 15);
+          rect(buf, 5, 12, 10, 13, 255, 120, 15);
+          rect(buf, 8, 13, 12, 14, 255, 215, 40);
+        }
+      }
+
+      function renderFrame() {
+        const buf = makeBuf();
+        const st = state.step;
+        const now = Date.now();
+
+        if (state.mode === "menu") {
+          const slot = state.slot % 10;
+          if (slot < 7) {
+            if (state.blueprint) {
+              clr(buf, 4, 8, 18);
+              border(buf, 18, 38, 68);
+              for (let y = 1; y <= 13; y++) {
+                for (let x = 1; x <= 14; x++) {
+                  if (TREE_MASK[y][x] === "#") px(buf, x, y, 40, 220, 255);
+                }
+              }
+              const xs = [2, 5, 7, 10, 12];
+              for (let i = 0; i < 5; i++) {
+                const c = POT_COLORS[i + 1];
+                px(buf, xs[i], 14, c[0], c[1], c[2]);
+              }
+            } else {
+              paintIcon(buf, slot);
+            }
+            rect(buf, 0, 0, 4, 6, 6, 6, 14);
+            digit(buf, 1, 1, slot + 1, 255, 255, 255);
+            if (Math.floor(st / 2) % 2 === 0) px(buf, 14, 1, 35, 225, 85);
+            else px(buf, 14, 1, 18, 85, 35);
+          } else if (slot === 7) {
+            clr(buf, 4, 10, 24);
+            border(buf, 0, 145, 195);
+            rect(buf, 5, 3, 6, 10, 235, 245, 255);
+            rect(buf, 9, 3, 10, 10, 235, 245, 255);
+            rect(buf, 7, 6, 8, 7, 235, 245, 255);
+            const ph = st % 3;
+            px(buf, 4 - ph, 11 + ph, 255, 220, 40);
+            px(buf, 2, 13, 255, 220, 40);
+            px(buf, 3, 13, 255, 220, 40);
+            px(buf, 2, 12, 255, 220, 40);
+          } else if (slot === 8) {
+            clr(buf, 6, 10, 20);
+            border(buf, 18, 38, 68);
+            const c = state.autoLoop ? [35, 225, 85] : [255, 165, 20];
+            rect(buf, 5, 4, 10, 4, c[0], c[1], c[2]);
+            rect(buf, 5, 11, 10, 11, c[0], c[1], c[2]);
+            rect(buf, 4, 5, 4, 9, c[0], c[1], c[2]);
+            rect(buf, 11, 6, 11, 10, c[0], c[1], c[2]);
+            if (Math.floor(st / 2) % 2 === 0) {
+              px(buf, 11, 5, 255, 255, 255);
+              px(buf, 4, 10, 255, 255, 255);
+            } else {
+              px(buf, 10, 3, 255, 255, 255);
+              px(buf, 5, 12, 255, 255, 255);
+            }
+            if (state.autoLoop) rect(buf, 13, 1, 14, 2, 35, 225, 85);
+            else rect(buf, 13, 1, 14, 2, 245, 55, 40);
+          } else {
+            clr(buf, 6, 8, 20);
+            border(buf, 18, 38, 68);
+            let nc = [40, 220, 255];
+            if (state.sonifyMode === 2) nc = [235, 90, 245];
+            else if (state.sonifyMode === 0) nc = [90, 95, 110];
+            rect(buf, 5, 4, 9, 5, nc[0], nc[1], nc[2]);
+            rect(buf, 5, 6, 5, 11, nc[0], nc[1], nc[2]);
+            rect(buf, 9, 6, 9, 10, nc[0], nc[1], nc[2]);
+            rect(buf, 3, 10, 5, 12, nc[0], nc[1], nc[2]);
+            rect(buf, 7, 9, 9, 11, nc[0], nc[1], nc[2]);
+            if (state.sonifyMode !== 0) {
+              const wp = Math.floor(st / 2) % 3;
+              if (wp >= 1) rect(buf, 11, 7, 11, 9, 255, 255, 255);
+              if (wp >= 2) rect(buf, 13, 6, 13, 10, nc[0], nc[1], nc[2]);
+            }
+            if (state.sonifyMode === 1) rect(buf, 13, 1, 14, 2, 35, 225, 85);
+            else if (state.sonifyMode === 2) rect(buf, 13, 1, 14, 2, 255, 220, 40);
+            else rect(buf, 13, 1, 14, 2, 245, 55, 40);
+          }
+          const ch = Math.floor(st / 3) % 2 === 0 ? [255, 220, 40] : [140, 120, 25];
+          px(buf, 0, 7, ch[0], ch[1], ch[2]);
+          px(buf, 0, 8, ch[0], ch[1], ch[2]);
+          px(buf, 15, 7, ch[0], ch[1], ch[2]);
+          px(buf, 15, 8, ch[0], ch[1], ch[2]);
+          if (state.autoLoop) {
+            px(buf, 15, 0, 35, 225, 85);
+            const fill = (st % 14) + 1;
+            for (let x = 1; x <= fill; x++) px(buf, x, 15, 35, 225, 85);
+          } else {
+            const dots = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12];
+            for (let i = 0; i < 10; i++) {
+              if (i === slot) px(buf, dots[i], 15, 255, 220, 40);
+              else if (i < 7) px(buf, dots[i], 15, 55, 65, 90);
+              else px(buf, dots[i], 15, 35, 85, 105);
+            }
+          }
+        } else if (state.mode === "paint") {
+          if (now < state.peekUntil) {
+            paintIcon(buf, 0);
+            border(buf, (st % 2 === 0) ? 40 : 255, (st % 2 === 0) ? 255 : 215, (st % 2 === 0) ? 90 : 30);
+            rect(buf, 2, 4, 13, 11, 6, 6, 14);
+            digit(buf, 4, 5, 1, 255, 255, 255);
+            rect(buf, 9, 5, 9, 9, 40, 255, 90);
+            rect(buf, 10, 6, 10, 8, 40, 255, 90);
+            px(buf, 11, 7, 40, 255, 90);
+          } else {
+            clr(buf, 0, 0, 0);
+            border(buf, 14, 26, 48);
+            for (let y = 1; y <= 13; y++) {
+              for (let x = 1; x <= 14; x++) {
+                if (TREE_MASK[y][x] === "#") px(buf, x, y, 42, 42, 48);
+              }
+            }
+            const count = (state.paintTick % PAINT_PATH.length) + 1;
+            let activePot = 2;
+            let tipX = 7, tipY = 12;
+            for (let i = 0; i < count; i++) {
+              const p = PAINT_PATH[i];
+              activePot = p[0];
+              tipX = p[1];
+              tipY = p[2];
+              const c = POT_COLORS[activePot];
+              px(buf, tipX, tipY, c[0], c[1], c[2]);
+            }
+            const xs = [1, 4, 7, 10, 13];
+            for (let i = 0; i < 5; i++) {
+              const pot = i + 1;
+              const c = POT_COLORS[pot];
+              px(buf, xs[i], 14, c[0], c[1], c[2]);
+              if (pot === activePot) px(buf, xs[i] + 1, 14, c[0], c[1], c[2]);
+            }
+            px(buf, tipX, tipY, 255, 245, 60);
+            px(buf, 14, 0, 255, 245, 60);
+            const sdFill = Math.max(1, Math.round((count / PAINT_PATH.length) * 14));
+            for (let x = 1; x <= sdFill; x++) px(buf, x, 15, 35, 225, 85);
+            if (st % 3 !== 0) px(buf, 0, 0, 35, 225, 85);
+            else px(buf, 0, 0, 18, 65, 35);
+          }
+        } else if (state.mode === "pause") {
+          clr(buf, 24, 14, 2);
+          if (st % 2 === 0) border(buf, 255, 175, 20);
+          else border(buf, 120, 75, 10);
+          rect(buf, 4, 4, 6, 11, 255, 245, 210);
+          rect(buf, 9, 4, 11, 11, 255, 245, 210);
+          for (let x = 1; x <= 9; x++) px(buf, x, 15, 35, 225, 85);
+        } else if (state.mode === "stop") {
+          clr(buf, 22, 4, 4);
+          border(buf, (st % 2 === 0) ? 255 : 255, (st % 2 === 0) ? 35 : 165, (st % 2 === 0) ? 35 : 20);
+          rect(buf, 3, 5, 9, 11, 255, 255, 255);
+          rect(buf, 4, 6, 8, 10, 255, 35, 35);
+          rect(buf, 11, 0, 15, 6, 6, 6, 14);
+          digit(buf, 12, 1, state.stopSecs, 255, 220, 40);
+          rect(buf, 1, 15, 14, 15, 6, 6, 14);
+          const f = Math.max(1, Math.round((state.stopSecs / 5) * 14));
+          for (let x = 1; x <= f; x++) px(buf, x, 15, 255, 35, 35);
+        } else if (state.mode === "done") {
+          paintIcon(buf, 0);
+          border(buf, (st % 2 === 0) ? 40 : 15, (st % 2 === 0) ? 255 : 130, (st % 2 === 0) ? 90 : 50);
+          rect(buf, 4, 4, 11, 11, 6, 6, 14);
+          px(buf, 5, 8, 255, 255, 255);
+          px(buf, 6, 9, 255, 255, 255);
+          px(buf, 7, 8, 255, 255, 255);
+          px(buf, 8, 7, 255, 255, 255);
+          px(buf, 9, 6, 255, 255, 255);
+          px(buf, 10, 5, 40, 255, 90);
+        } else if (state.mode === "alarm") {
+          clr(buf, 18, 0, 0);
+          border(buf, (st % 2 === 0) ? 255 : 110, (st % 2 === 0) ? 30 : 10, (st % 2 === 0) ? 30 : 10);
+          rect(buf, 7, 3, 8, 9, 255, 220, 40);
+          rect(buf, 7, 11, 8, 12, 255, 220, 40);
+        }
+
+        if (now < state.overlayUntil) {
+          rect(buf, 1, 12, 14, 14, 6, 6, 14);
+          const vf = Math.max(1, Math.min(12, Math.round((state.vol / 100) * 12)));
+          for (let x = 2; x <= 13; x++) {
+            if (x - 1 <= vf) px(buf, x, 13, 255, 220, 40);
+            else px(buf, x, 13, 55, 65, 90);
+          }
+        }
+
+        // Paint rounded glowing LED cells
+        ctx.fillStyle = "#0b0e14";
+        ctx.fillRect(0, 0, 272, 272);
+        const cell = 17;
+        for (let y = 0; y < 16; y++) {
+          for (let x = 0; x < 16; x++) {
+            const c = buf[y * 16 + x];
+            const lit = (c[0] + c[1] + c[2]) > 0;
+            ctx.fillStyle = lit
+              ? `rgb(${Math.min(255, c[0] + 12)},${Math.min(255, c[1] + 12)},${Math.min(255, c[2] + 16)})`
+              : "#121622";
+            const rx = x * cell + 1.5;
+            const ry = y * cell + 1.5;
+            ctx.beginPath();
+            if (ctx.roundRect) {
+              ctx.roundRect(rx, ry, cell - 3, cell - 3, 3.5);
+            } else {
+              ctx.rect(rx, ry, cell - 3, cell - 3);
+            }
+            ctx.fill();
+          }
+        }
+      }
+
+      function highlightPreset(mode) {
+        document.querySelectorAll(".preset-chip").forEach((el) => {
+          el.classList.toggle("active", el.dataset.mode === mode);
+        });
+      }
+
+      function handleAction(act) {
+        if (act === "volup" || act === "voldown") {
+          state.vol = Math.max(0, Math.min(100, state.vol + (act === "volup" ? 12 : -12)));
+          state.overlayUntil = Date.now() + 900;
+          playBlip([1046], 35);
+          setStatus("Speaker Volume", state.vol + "% (Ditoo LED brightness stays at 100%).");
+        } else if (state.mode === "menu") {
+          if (act === "prev" || act === "next") {
+            state.slot = (state.slot + (act === "next" ? 1 : 9)) % 10;
+            playBlip(act === "next" ? [659, 880] : [784, 659], 40);
+            setStatus("MENU Slot " + SLOT_NAMES[state.slot], "Pull Lever to activate, or press ☼ Sun.");
+          } else if (act === "sun") {
+            if (state.slot < 7) {
+              state.blueprint = !state.blueprint;
+              playBlip([1046, 1568], 55);
+              setStatus("Blueprint Preview " + (state.blueprint ? "ON" : "OFF"), "Toggles between pixel icon and real HTTP G-code strokes.");
+            } else {
+              playBlip([523, 659, 784], 60);
+              setStatus("Random TTS Quote!", "\"Precision! This is the true Lacanian brush, and so on!\"");
+            }
+          } else if (act === "lever") {
+            if (state.slot < 7) {
+              playBlip([659, 784, 988, 1319], 70);
+              state.mode = "paint";
+              state.paintTick = 0;
+              highlightPreset("paint");
+              setStatus("Launched " + SLOT_NAMES[state.slot], "Live painting tracker + pentatonic sonification running.");
+            } else if (state.slot === 7) {
+              playBlip([880, 659, 523], 75);
+              setStatus("12-Step Homing", "Running physical calibration sequence & rising homing pings.");
+            } else if (state.slot === 8) {
+              state.autoLoop = !state.autoLoop;
+              playBlip(state.autoLoop ? [523, 784] : [784, 523], 65);
+              setStatus("AUTO-LOOP " + (state.autoLoop ? "ON" : "OFF"), "25 s exhibition cooldown bar between paintings.");
+            } else {
+              state.sonifyMode = (state.sonifyMode === 1) ? 2 : (state.sonifyMode === 2 ? 0 : 1);
+              playBlip(state.sonifyMode === 0 ? [784, 523] : [523, 784], 60);
+              setStatus("SONIFY Mode = " + SONIFY_NAMES[state.sonifyMode], "Cycled live painting audio synthesizer mode.");
+            }
+          }
+        } else if (state.mode === "paint") {
+          if (act === "lever") {
+            state.mode = "pause";
+            highlightPreset("pause");
+            playBlip([1319, 1046, 1319], 50);
+            setStatus("PAUSED (!)", "FluidNC feed-hold sent; painted pixel trail preserved.");
+          } else if (act === "sun") {
+            state.mode = "stop";
+            state.stopSecs = 5;
+            highlightPreset("stop");
+            playBlip([880, 0, 880], 65);
+            setStatus("STOP Armed (5 s)", "Press ☼ Sun a second time within 5 seconds to Stop & Home.");
+          } else if (act === "prev" || act === "next") {
+            state.peekUntil = Date.now() + 1500;
+            playBlip([659, 880], 40);
+            setStatus("1.5 s Info Peek", "Briefly shows active painting #1 while brush trail keeps recording.");
+          }
+        } else if (state.mode === "pause") {
+          if (act === "lever") {
+            state.mode = "paint";
+            highlightPreset("paint");
+            playBlip([523, 659, 784], 55);
+            setStatus("RESUMED (~)", "Painting continues seamlessly from pause.");
+          } else if (act === "sun") {
+            state.mode = "stop";
+            state.stopSecs = 5;
+            highlightPreset("stop");
+            playBlip([880, 0, 880], 65);
+            setStatus("STOP Armed (5 s)", "Tap ☼ Sun again within 5 s to Stop & Home.");
+          }
+        } else if (state.mode === "stop") {
+          if (act === "sun") {
+            state.mode = "menu";
+            highlightPreset("menu");
+            playBlip([698, 587, 440], 80);
+            setStatus("STOP & HOME Confirmed", "SD job stopped cleanly, returning to 6-slot Menu.");
+          }
+        } else if (state.mode === "alarm") {
+          if (act === "lever" || act === "sun") {
+            state.mode = "menu";
+            highlightPreset("menu");
+            playBlip([587, 880], 65);
+            setStatus("$X Unlock Sent", "Cleared FluidNC alarm and returned to Menu.");
+          }
+        } else if (state.mode === "done") {
+          if (act === "lever" || act === "next" || act === "prev") {
+            state.mode = "menu";
+            highlightPreset("menu");
+            playBlip([659, 880], 45);
+            setStatus("Ready for Next Artwork", "Returned to 6-slot Menu.");
+          }
+        }
+        renderFrame();
+      }
+
+      document.querySelectorAll(".hw-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleAction(btn.dataset.act));
+      });
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.mode = chip.dataset.mode;
+          state.stopSecs = 4;
+          highlightPreset(state.mode);
+          const hints = {
+            menu: ["MENU Slot " + SLOT_NAMES[state.slot], "Use ◀/▶ to browse, ● Lever to select, or ☼ Sun."],
+            paint: ["LIVE PAINTING", "Press ● Lever to Pause, ◀/▶ for Info Peek, or ☼ Sun to Stop."],
+            pause: ["PAUSED (!)", "Press ● Lever to Resume, or ☼ Sun to Stop & Home."],
+            stop: ["STOP CONFIRM", "Tap ☼ Sun again within 5 s to abort job and Home."],
+            done: ["DONE ✓", "Painting finished! Plays victory fanfare + multilingual praise."],
+            alarm: ["ALARM !", "Press ● Lever or ☼ Sun to send $X unlock."],
+          };
+          setStatus(hints[state.mode][0], hints[state.mode][1]);
+          renderFrame();
+        });
+      });
+
+      audioBtn.addEventListener("click", () => {
+        state.audioOn = !state.audioOn;
+        audioBtn.classList.toggle("on", state.audioOn);
+        audioBtn.textContent = state.audioOn ? "Browser Sound: ON" : "Browser Sound: OFF";
+        if (state.audioOn) playBlip([523, 659, 784, 1046], 65);
+      });
+
+      setInterval(() => {
+        state.step++;
+        if (state.mode === "paint" && state.step % 2 === 0) {
+          state.paintTick++;
+        }
+        if (state.mode === "stop" && state.step % 6 === 0 && state.stopSecs > 1) {
+          state.stopSecs--;
+        }
+        renderFrame();
+      }, 180);
+
+      renderFrame();
+    })();
+  </script>
+</body>
+</html>
