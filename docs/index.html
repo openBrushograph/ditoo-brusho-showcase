@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>openBrushograph × Divoom Ditoo — Exhibition &amp; Audio Guide</title>
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("brusho-ditoo-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <style>
     :root {
       --bg: #0c0f17;
@@ -21,8 +35,112 @@
       --yellow: #ffdc28;
       --water: #87d7ff;
       --red: #f53728;
+      --topbar-bg: rgba(12, 15, 23, 0.9);
+      --body-glow-1: rgba(25, 135, 255, 0.14);
+      --body-glow-2: rgba(245, 35, 130, 0.13);
+      --lead-text: #c8d3ee;
+      --pill-text: #dce6ff;
+      --legend-text: #d6e0fa;
+      --quote-text: #eef3ff;
+      --ditoo-card-bg: linear-gradient(160deg, #1b2236, #111623);
+      --ditoo-card-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+      --card-shadow: none;
+      --ditoo-title-color: #28dcff;
+      --flow-arrow-color: #28dcff;
+      --flow-node-hi-border: rgba(40, 220, 255, 0.45);
+      --sim-status-bg: #0b0e17;
+      --sim-status-text: #d6e2ff;
+      --sim-status-strong: #ffdc28;
+      --audio-on-text: #b7ffca;
+      --audio-on-bg: rgba(35, 225, 85, 0.14);
+      --shot-hover-border: #465a8a;
+      --kbd-bg: #232b42;
+      --kbd-text: #ffffff;
+      --kbd-border: #414f75;
+      --th-bg: #141a2b;
+      --th-text: #cdd9f8;
+      --pre-bg: #090c14;
+      --pre-text: #cfe0ff;
+      --code-bg: rgba(255, 255, 255, 0.08);
+      --code-text: #b8e8ff;
+      --swatch-border: rgba(255, 255, 255, 0.28);
+      --b-cyan-bg: rgba(40, 220, 255, 0.16);
+      --b-cyan-text: #7beaff;
+      --b-cyan-border: rgba(40, 220, 255, 0.4);
+      --b-green-bg: rgba(35, 225, 85, 0.16);
+      --b-green-text: #8affaa;
+      --b-green-border: rgba(35, 225, 85, 0.4);
+      --b-pink-bg: rgba(245, 35, 130, 0.16);
+      --b-pink-text: #ff8dc2;
+      --b-pink-border: rgba(245, 35, 130, 0.4);
+      --b-yellow-bg: rgba(255, 220, 40, 0.16);
+      --b-yellow-text: #ffe885;
+      --b-yellow-border: rgba(255, 220, 40, 0.4);
+      --b-red-bg: rgba(245, 55, 40, 0.18);
+      --b-red-text: #ff9d95;
+      --b-red-border: rgba(245, 55, 40, 0.45);
+      --b-grey-bg: rgba(154, 167, 199, 0.14);
+      --b-grey-text: #c7d1eb;
+      --b-grey-border: rgba(154, 167, 199, 0.35);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-soft: #eceff6;
+      --card: #ffffff;
+      --card-hi: #f1f4fa;
+      --border: #d5dce9;
+      --text: #141b2d;
+      --muted: #52607d;
+      --topbar-bg: rgba(246, 247, 251, 0.92);
+      --body-glow-1: rgba(25, 135, 255, 0.08);
+      --body-glow-2: rgba(245, 35, 130, 0.07);
+      --lead-text: #2c3852;
+      --pill-text: #1e293b;
+      --legend-text: #27324b;
+      --quote-text: #1b2438;
+      --ditoo-card-bg: linear-gradient(160deg, #ffffff, #edf1f8);
+      --ditoo-card-shadow: 0 18px 42px rgba(20, 27, 45, 0.12);
+      --card-shadow: 0 4px 14px rgba(20, 27, 45, 0.05);
+      --ditoo-title-color: #0369a1;
+      --flow-arrow-color: #0369a1;
+      --flow-node-hi-border: rgba(3, 105, 161, 0.45);
+      --sim-status-bg: #eef2fa;
+      --sim-status-text: #1e293b;
+      --sim-status-strong: #b45309;
+      --audio-on-text: #15803d;
+      --audio-on-bg: rgba(22, 163, 74, 0.12);
+      --shot-hover-border: #8da2cb;
+      --kbd-bg: #eef2f8;
+      --kbd-text: #141b2d;
+      --kbd-border: #b8c4da;
+      --th-bg: #e9eef7;
+      --th-text: #24304a;
+      --pre-bg: #171e2e;
+      --pre-text: #e2ebff;
+      --code-bg: rgba(20, 32, 64, 0.07);
+      --code-text: #0f4c81;
+      --swatch-border: rgba(20, 27, 45, 0.25);
+      --b-cyan-bg: rgba(2, 132, 199, 0.12);
+      --b-cyan-text: #0369a1;
+      --b-cyan-border: rgba(2, 132, 199, 0.35);
+      --b-green-bg: rgba(22, 163, 74, 0.12);
+      --b-green-text: #15803d;
+      --b-green-border: rgba(22, 163, 74, 0.35);
+      --b-pink-bg: rgba(219, 39, 119, 0.12);
+      --b-pink-text: #be185d;
+      --b-pink-border: rgba(219, 39, 119, 0.35);
+      --b-yellow-bg: rgba(217, 119, 6, 0.13);
+      --b-yellow-text: #b45309;
+      --b-yellow-border: rgba(217, 119, 6, 0.38);
+      --b-red-bg: rgba(220, 38, 38, 0.12);
+      --b-red-text: #b91c1c;
+      --b-red-border: rgba(220, 38, 38, 0.35);
+      --b-grey-bg: rgba(100, 116, 139, 0.12);
+      --b-grey-text: #334155;
+      --b-grey-border: rgba(100, 116, 139, 0.32);
     }
 
     * { box-sizing: border-box; }
@@ -33,11 +151,12 @@
       margin: 0;
       font-family: var(--sans);
       background:
-        radial-gradient(900px 500px at 12% -5%, rgba(25, 135, 255, 0.14), transparent 60%),
-        radial-gradient(800px 450px at 90% 4%, rgba(245, 35, 130, 0.13), transparent 60%),
+        radial-gradient(900px 500px at 12% -5%, var(--body-glow-1), transparent 60%),
+        radial-gradient(800px 450px at 90% 4%, var(--body-glow-2), transparent 60%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* Sticky Top Navigation */
@@ -45,9 +164,10 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(12, 15, 23, 0.9);
+      background: var(--topbar-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .topbar-inner {
@@ -82,6 +202,13 @@
       display: inline-block;
     }
 
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .nav-links {
       display: flex;
       flex-wrap: wrap;
@@ -102,6 +229,49 @@
       background: var(--card);
       color: var(--text);
     }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--card-hi);
+      border-color: var(--shot-hover-border);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle svg {
+      width: 19px;
+      height: 19px;
+      transition: transform 0.25s ease;
+    }
+
+    .theme-toggle:hover svg {
+      transform: rotate(15deg) scale(1.06);
+    }
+
+    .theme-toggle .icon-sun { display: block; color: #ffdc28; }
+    .theme-toggle .icon-moon { display: none; color: #3b4a6b; }
+    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
     .brusho-bar {
       height: 4px;
@@ -142,7 +312,7 @@
 
     p.lead {
       font-size: 1.12rem;
-      color: #c8d3ee;
+      color: var(--lead-text);
       max-width: 760px;
       margin: 0 0 22px;
     }
@@ -170,7 +340,8 @@
       font-weight: 700;
       background: var(--card);
       border: 1px solid var(--border);
-      color: #dce6ff;
+      color: var(--pill-text);
+      box-shadow: var(--card-shadow);
     }
 
     .dot {
@@ -228,11 +399,12 @@
 
     /* Interactive Ditoo Hardware Bezel */
     .ditoo-card {
-      background: linear-gradient(160deg, #1b2236, #111623);
+      background: var(--ditoo-card-bg);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--ditoo-card-shadow);
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .ditoo-header {
@@ -246,7 +418,7 @@
     .ditoo-title {
       font-weight: 800;
       font-size: 0.95rem;
-      color: var(--cyan);
+      color: var(--ditoo-title-color);
       letter-spacing: 0.02em;
       text-transform: uppercase;
     }
@@ -267,8 +439,8 @@
 
     .audio-toggle.on {
       border-color: var(--green);
-      color: #b7ffca;
-      background: rgba(35, 225, 85, 0.14);
+      color: var(--audio-on-text);
+      background: var(--audio-on-bg);
     }
 
     /* Realistic Classic Ditoo Mini-CRT Chassis */
@@ -507,21 +679,21 @@
 
     .preset-chip:hover, .preset-chip.active {
       color: var(--text);
-      border-color: var(--cyan);
-      background: rgba(40, 220, 255, 0.12);
+      border-color: var(--ditoo-title-color);
+      background: var(--b-cyan-bg);
     }
 
     .sim-status {
-      background: #0b0e17;
+      background: var(--sim-status-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.84rem;
-      color: #d6e2ff;
+      color: var(--sim-status-text);
       min-height: 44px;
     }
 
-    .sim-status strong { color: var(--yellow); }
+    .sim-status strong { color: var(--sim-status-strong); }
 
     /* Cards & Grids */
     .grid-3 {
@@ -547,6 +719,8 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .shot-card {
@@ -557,11 +731,12 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color 0.15s, transform 0.15s;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.15s, transform 0.15s, background-color 0.2s ease;
     }
 
     .shot-card:hover {
-      border-color: #465a8a;
+      border-color: var(--shot-hover-border);
       transform: translateY(-2px);
     }
 
@@ -608,12 +783,12 @@
       white-space: nowrap;
     }
 
-    .b-cyan { background: rgba(40, 220, 255, 0.16); color: #7beaff; border: 1px solid rgba(40, 220, 255, 0.4); }
-    .b-green { background: rgba(35, 225, 85, 0.16); color: #8affaa; border: 1px solid rgba(35, 225, 85, 0.4); }
-    .b-pink { background: rgba(245, 35, 130, 0.16); color: #ff8dc2; border: 1px solid rgba(245, 35, 130, 0.4); }
-    .b-yellow { background: rgba(255, 220, 40, 0.16); color: #ffe885; border: 1px solid rgba(255, 220, 40, 0.4); }
-    .b-red { background: rgba(245, 55, 40, 0.18); color: #ff9d95; border: 1px solid rgba(245, 55, 40, 0.45); }
-    .b-grey { background: rgba(154, 167, 199, 0.14); color: #c7d1eb; border: 1px solid rgba(154, 167, 199, 0.35); }
+    .b-cyan { background: var(--b-cyan-bg); color: var(--b-cyan-text); border: 1px solid var(--b-cyan-border); }
+    .b-green { background: var(--b-green-bg); color: var(--b-green-text); border: 1px solid var(--b-green-border); }
+    .b-pink { background: var(--b-pink-bg); color: var(--b-pink-text); border: 1px solid var(--b-pink-border); }
+    .b-yellow { background: var(--b-yellow-bg); color: var(--b-yellow-text); border: 1px solid var(--b-yellow-border); }
+    .b-red { background: var(--b-red-bg); color: var(--b-red-text); border: 1px solid var(--b-red-border); }
+    .b-grey { background: var(--b-grey-bg); color: var(--b-grey-text); border: 1px solid var(--b-grey-border); }
 
     /* System Flow Diagram */
     .flow-box {
@@ -637,12 +812,13 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      box-shadow: var(--card-shadow);
     }
 
     .flow-arrow {
       font-family: var(--mono);
       font-size: 0.8rem;
-      color: var(--cyan);
+      color: var(--flow-arrow-color);
       text-align: center;
       font-weight: 700;
       padding: 4px 8px;
@@ -655,9 +831,9 @@
       font-family: var(--mono);
       font-size: 0.82rem;
       font-weight: 800;
-      background: #232b42;
-      color: #fff;
-      border: 1px solid #414f75;
+      background: var(--kbd-bg);
+      color: var(--kbd-text);
+      border: 1px solid var(--kbd-border);
       border-bottom-width: 2px;
       border-radius: 6px;
     }
@@ -687,6 +863,7 @@
       border-radius: 18px;
       padding: 22px;
       margin-top: 20px;
+      box-shadow: var(--card-shadow);
     }
 
     @media (max-width: 780px) {
@@ -715,7 +892,7 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 0.92rem;
-      color: #d6e0fa;
+      color: var(--legend-text);
     }
 
     .swatch {
@@ -724,7 +901,7 @@
       border-radius: 4px;
       flex-shrink: 0;
       margin-top: 4px;
-      border: 1px solid rgba(255,255,255,0.28);
+      border: 1px solid var(--swatch-border);
     }
 
     /* Tables */
@@ -733,6 +910,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--card);
+      box-shadow: var(--card-shadow);
     }
 
     table {
@@ -749,8 +927,8 @@
     }
 
     th {
-      background: #141a2b;
-      color: #cdd9f8;
+      background: var(--th-bg);
+      color: var(--th-text);
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -786,29 +964,29 @@
     .quote-text {
       margin: 0;
       font-size: 0.92rem;
-      color: #eef3ff;
+      color: var(--quote-text);
       font-style: italic;
     }
 
     pre {
-      background: #090c14;
+      background: var(--pre-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
       overflow-x: auto;
       font-family: var(--mono);
       font-size: 0.84rem;
-      color: #cfe0ff;
+      color: var(--pre-text);
       margin: 10px 0 0;
     }
 
     code {
       font-family: var(--mono);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--code-bg);
       padding: 1px 6px;
       border-radius: 5px;
       font-size: 0.86em;
-      color: #b8e8ff;
+      color: var(--code-text);
     }
 
     footer {
@@ -837,13 +1015,24 @@
         </span>
         openBrushograph × Divoom Ditoo
       </div>
-      <nav class="nav-links">
-        <a href="#overview">How It Works</a>
-        <a href="#menu">10-Slot Menu</a>
-        <a href="#screens">All Screens</a>
-        <a href="#sound">Music &amp; Voices</a>
-        <a href="#versions">Versions &amp; CLI</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#overview">How It Works</a>
+          <a href="#menu">10-Slot Menu</a>
+          <a href="#screens">All Screens</a>
+          <a href="#sound">Music &amp; Voices</a>
+          <a href="#versions">Versions &amp; CLI</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeBtn" aria-label="Switch light or dark theme" title="Switch light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="brusho-bar"></div>
   </div>
@@ -958,7 +1147,7 @@
           ◄──────────►
         </div>
 
-        <div class="flow-node" style="border-color: rgba(40, 220, 255, 0.45);">
+        <div class="flow-node" style="border-color: var(--flow-node-hi-border);">
           <h3>🧠 ESP32 Dev Board</h3>
           <p class="shot-desc">
             The brain in the middle: polls <code>X/Y/Z</code> coordinates, runs the 12-step homing sequence, renders live 16×16 pixel frames, synthesizes arcade SFX + brush music, and streams 20 compressed voice clips.
@@ -2005,6 +2194,22 @@ dry on            # test physical buttons with motors locked</pre>
           setStatus(hints[state.mode][0], hints[state.mode][1]);
           renderFrame();
         });
+      });
+
+      const themeBtn = document.getElementById("themeBtn");
+      function syncThemeBtn() {
+        const isLight = document.documentElement.dataset.theme === "light";
+        themeBtn.setAttribute("aria-pressed", isLight ? "true" : "false");
+        themeBtn.title = isLight ? "Switch to dark theme" : "Switch to light theme";
+      }
+      syncThemeBtn();
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem("brusho-ditoo-theme", next);
+        } catch (e) {}
+        syncThemeBtn();
       });
 
       audioBtn.addEventListener("click", () => {
