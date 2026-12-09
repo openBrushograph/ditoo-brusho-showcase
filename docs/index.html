@@ -271,51 +271,220 @@
       background: rgba(35, 225, 85, 0.14);
     }
 
-    .screen-frame {
-      background: #07090e;
-      border: 3px solid #2b344b;
-      border-radius: 16px;
-      padding: 10px;
+    /* Realistic Classic Ditoo Mini-CRT Chassis */
+    .ditoo-chassis {
       width: fit-content;
+      max-width: 100%;
       margin: 0 auto 14px;
-      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ditoo-grille {
+      width: 190px;
+      height: 11px;
+      background:
+        radial-gradient(circle, #06080c 1.2px, transparent 1.4px) 0 0 / 6px 5px,
+        linear-gradient(180deg, #2a3140, #161a24);
+      border: 1px solid #353f52;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08);
+    }
+
+    .screen-frame {
+      background: linear-gradient(160deg, #1b202b, #0c0f16);
+      border: 3px solid #2e3748;
+      border-radius: 26px;
+      padding: 16px;
+      width: fit-content;
+      box-shadow:
+        0 14px 26px rgba(0, 0, 0, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.08),
+        inset 0 0 20px rgba(0, 0, 0, 0.9);
     }
 
     #simCanvas {
       display: block;
       width: 272px;
       height: 272px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 2px solid #05070b;
       image-rendering: pixelated;
+    }
+
+    .ditoo-deck {
+      width: 306px;
+      max-width: 100%;
+      margin-top: -6px;
+      background: linear-gradient(180deg, #151923 0%, #0d1018 78%, #1a202d 100%);
+      border: 2px solid #2d3546;
+      border-radius: 14px 14px 22px 22px;
+      padding: 14px 12px 10px;
+      box-shadow:
+        0 14px 24px rgba(0, 0, 0, 0.55),
+        inset 0 6px 14px rgba(0, 0, 0, 0.85);
     }
 
     .sim-controls {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, 1fr) 62px;
+      grid-template-rows: 52px 54px;
       gap: 8px;
-      max-width: 310px;
-      margin: 0 auto 12px;
     }
 
     .hw-btn {
-      background: #232c44;
-      color: #f4f7ff;
-      border: 1px solid #3a476b;
-      border-bottom: 3px solid #131828;
-      border-radius: 10px;
-      padding: 9px 8px;
-      font-weight: 800;
-      font-size: 0.85rem;
+      font-family: var(--sans);
       cursor: pointer;
-      transition: transform 0.06s, background 0.12s;
-      text-align: center;
       user-select: none;
+      border: none;
+      padding: 0;
+      outline: none;
     }
 
-    .hw-btn:hover { background: #2d3856; }
-    .hw-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
-    .hw-btn.lever { background: linear-gradient(180deg, #275e42, #1b432e); border-color: #369262; color: #c7ffd9; }
-    .hw-btn.sun { background: linear-gradient(180deg, #624a1c, #44320f); border-color: #b88b2e; color: #ffe99e; }
+    .keycap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      background: linear-gradient(180deg, #2a313f 0%, #1c212c 72%, #131720 100%);
+      color: #f3f6ff;
+      border: 1px solid #3c465b;
+      border-top-color: #4f5c78;
+      border-bottom: 5px solid #0e131d;
+      border-radius: 9px;
+      box-shadow:
+        0 4px 0 #1f4f73,
+        0 6px 8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.06s, box-shadow 0.06s, filter 0.12s;
+    }
+
+    .keycap:hover { filter: brightness(1.12); }
+    .keycap:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #1f4f73,
+        0 2px 3px rgba(0, 0, 0, 0.55);
+    }
+
+    .keycap .k-glyph {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .keycap .k-sub {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #9ba8c7;
+      line-height: 1.1;
+    }
+
+    .keycap.key-m {
+      background: linear-gradient(180deg, #ff6c2c 0%, #e04d16 74%, #b3370c 100%);
+      border-color: #ff8e58;
+      border-bottom-color: #8f2a08;
+      color: #fff8f2;
+      box-shadow:
+        0 4px 0 #5b220d,
+        0 6px 8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .keycap.key-m .k-sub { color: #ffd9c7; }
+    .keycap.key-m:active {
+      box-shadow:
+        0 1px 0 #5b220d,
+        0 2px 3px rgba(0, 0, 0, 0.55);
+    }
+
+    .keycap.key-sun {
+      border-color: #8a6c2d;
+      border-top-color: #c2983f;
+    }
+
+    .keycap.key-sun .k-glyph { color: #ffe17d; }
+    .keycap.key-sun .k-sub { color: #e2c574; }
+
+    .lever-bay {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px 6px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #10131b, #181d29);
+      border: 1px solid #323c52;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .lever-bay:hover { border-color: #54668d; }
+
+    .lever-slot {
+      position: relative;
+      width: 16px;
+      height: 68px;
+      border-radius: 999px;
+      background: #05070b;
+      border: 1px solid #2b3448;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .lever-stem {
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      width: 6px;
+      height: 36px;
+      transform: translateX(-50%);
+      border-radius: 3px;
+      background: linear-gradient(90deg, #778399, #dce4f4 45%, #5b6578);
+      transition: top 0.08s;
+    }
+
+    .lever-knob {
+      position: absolute;
+      left: 50%;
+      top: -4px;
+      width: 24px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #fff4b8 0%, #e0b24b 40%, #8a5e14 88%, #4d3207 100%);
+      border: 1px solid #f0ca72;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+      transition: top 0.08s;
+    }
+
+    .lever-bay:active .lever-stem { top: 26px; }
+    .lever-bay:active .lever-knob { top: 22px; }
+
+    .lever-lbl {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #b7f5ca;
+      text-transform: uppercase;
+    }
+
+    .ditoo-chin {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #6b7690;
+      text-transform: none;
+    }
 
     .sim-presets {
       display: flex;
@@ -707,17 +876,49 @@
           <button type="button" class="audio-toggle" id="audioBtn">Browser Sound: OFF</button>
         </div>
 
-        <div class="screen-frame">
-          <canvas id="simCanvas" width="272" height="272"></canvas>
-        </div>
+        <div class="ditoo-chassis">
+          <div class="ditoo-grille" aria-hidden="true"></div>
+          <div class="screen-frame">
+            <canvas id="simCanvas" width="272" height="272"></canvas>
+          </div>
+          <div class="ditoo-deck">
+            <div class="sim-controls" role="group" aria-label="Divoom Ditoo hardware controls">
+              <button type="button" class="hw-btn keycap key-m" data-act="menu_hw" title="Ditoo internal Menu key (unused by Brushograph)">
+                <span class="k-glyph">m</span>
+                <span class="k-sub">Ditoo</span>
+              </button>
+              <button type="button" class="hw-btn keycap" data-act="volup" title="Volume Up">
+                <span class="k-glyph">+</span>
+                <span class="k-sub">Vol+</span>
+              </button>
+              <button type="button" class="hw-btn keycap key-sun" data-act="sun" title="Blueprint Preview / Random Quote / Stop 5s">
+                <span class="k-glyph">☼</span>
+                <span class="k-sub">Sun</span>
+              </button>
 
-        <div class="sim-controls">
-          <button type="button" class="hw-btn" data-act="prev">◀ Prev</button>
-          <button type="button" class="hw-btn lever" data-act="lever">● Lever</button>
-          <button type="button" class="hw-btn" data-act="next">Next ▶</button>
-          <button type="button" class="hw-btn" data-act="voldown">− Vol</button>
-          <button type="button" class="hw-btn sun" data-act="sun">☼ Sun</button>
-          <button type="button" class="hw-btn" data-act="volup">+ Vol</button>
+              <button type="button" class="hw-btn keycap" data-act="prev" title="Previous Slot / Info Peek">
+                <span class="k-glyph">←</span>
+                <span class="k-sub">Prev</span>
+              </button>
+              <button type="button" class="hw-btn keycap" data-act="voldown" title="Volume Down">
+                <span class="k-glyph">−</span>
+                <span class="k-sub">Vol−</span>
+              </button>
+              <button type="button" class="hw-btn keycap" data-act="next" title="Next Slot / Info Peek">
+                <span class="k-glyph">→</span>
+                <span class="k-sub">Next</span>
+              </button>
+
+              <button type="button" class="hw-btn lever-bay" data-act="lever" title="Pull Arcade Lever (Select / Launch / Pause / Resume)">
+                <span class="lever-slot" aria-hidden="true">
+                  <span class="lever-stem"></span>
+                  <span class="lever-knob"></span>
+                </span>
+                <span class="lever-lbl">Lever</span>
+              </button>
+            </div>
+            <div class="ditoo-chin">Divoom</div>
+          </div>
         </div>
 
         <div class="sim-presets">
@@ -1687,7 +1888,10 @@ dry on            # test physical buttons with motors locked</pre>
       }
 
       function handleAction(act) {
-        if (act === "volup" || act === "voldown") {
+        if (act === "menu_hw") {
+          playBlip([392, 330], 30);
+          setStatus("m (Ditoo Internal Menu)", "Built-in Ditoo clock/menu key (unused by Brushograph — ESP32 reclaims the 16×16 screen automatically).");
+        } else if (act === "volup" || act === "voldown") {
           state.vol = Math.max(0, Math.min(100, state.vol + (act === "volup" ? 12 : -12)));
           state.overlayUntil = Date.now() + 900;
           playBlip([1046], 35);
@@ -1741,7 +1945,7 @@ dry on            # test physical buttons with motors locked</pre>
           } else if (act === "prev" || act === "next") {
             state.peekUntil = Date.now() + 1500;
             playBlip([659, 880], 40);
-            setStatus("1.5 s Info Peek", "Briefly shows active painting #1 while brush trail keeps recording.");
+            setStatus("1.5 s Info Peek", "Briefly shows active painting (" + SLOT_NAMES[state.slot < 7 ? state.slot : 0] + ") while brush trail keeps recording.");
           }
         } else if (state.mode === "pause") {
           if (act === "lever") {
@@ -1761,7 +1965,7 @@ dry on            # test physical buttons with motors locked</pre>
             state.mode = "menu";
             highlightPreset("menu");
             playBlip([698, 587, 440], 80);
-            setStatus("STOP & HOME Confirmed", "SD job stopped cleanly, returning to 6-slot Menu.");
+            setStatus("STOP & HOME Confirmed", "SD job stopped cleanly, returning to 10-slot Menu.");
           }
         } else if (state.mode === "alarm") {
           if (act === "lever" || act === "sun") {
@@ -1775,7 +1979,7 @@ dry on            # test physical buttons with motors locked</pre>
             state.mode = "menu";
             highlightPreset("menu");
             playBlip([659, 880], 45);
-            setStatus("Ready for Next Artwork", "Returned to 6-slot Menu.");
+            setStatus("Ready for Next Artwork", "Returned to 10-slot Menu.");
           }
         }
         renderFrame();
