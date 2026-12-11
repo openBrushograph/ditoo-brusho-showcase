@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>openBrushograph × Divoom Ditoo — Exhibition &amp; Audio Guide</title>
+  <title>openBrušograf × 16×16 Pixel Commander — Exhibition &amp; Audio Guide</title>
   <script>
     (function () {
       var theme = "dark";
@@ -658,6 +658,135 @@
       text-transform: none;
     }
 
+    /* White Classic Ditoo Colorway (Light Theme) */
+    html[data-theme="light"] .ditoo-grille {
+      background:
+        radial-gradient(circle, #7dbad1 1.2px, transparent 1.4px) 0 0 / 6px 5px,
+        linear-gradient(180deg, #dbf4fd, #bce6f5);
+      border-color: #dbe6f0;
+      box-shadow:
+        0 -2px 6px rgba(20, 27, 45, 0.08),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+    }
+
+    html[data-theme="light"] .screen-frame {
+      background: linear-gradient(160deg, #747b85, #525862);
+      border: 7px solid #ffffff;
+      padding: 12px;
+      box-shadow:
+        0 14px 28px rgba(20, 27, 45, 0.16),
+        0 0 0 1px #d6e0ec,
+        inset 0 2px 5px rgba(255, 255, 255, 0.2),
+        inset 0 0 16px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] .ditoo-deck {
+      width: 318px;
+      background: linear-gradient(180deg, #fafcfe 0%, #ffffff 60%, #edf1f7 100%);
+      border: 2px solid #d8e1ee;
+      padding: 8px 8px 10px;
+      box-shadow:
+        0 14px 26px rgba(20, 27, 45, 0.14),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    html[data-theme="light"] .sim-controls {
+      background: linear-gradient(180deg, #2a2e36, #1b1e25);
+      padding: 10px 9px 11px;
+      border-radius: 13px;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    html[data-theme="light"] .keycap {
+      background: linear-gradient(180deg, #eefaff 0%, #d2effa 72%, #addaf0 100%);
+      color: #445666;
+      border: 1px solid #b8dff0;
+      border-top-color: #ffffff;
+      border-bottom: 5px solid #87bdd4;
+      box-shadow:
+        0 4px 0 #7ca6bc,
+        0 6px 8px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    html[data-theme="light"] .keycap:active {
+      box-shadow:
+        0 1px 0 #7ca6bc,
+        0 2px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    html[data-theme="light"] .keycap .k-sub {
+      color: #627789;
+    }
+
+    html[data-theme="light"] .keycap.key-m {
+      background: linear-gradient(180deg, #fbd0f9 0%, #eca6eb 72%, #d47fd2 100%);
+      color: #56365b;
+      border-color: #f3c1f2;
+      border-top-color: #ffe9fe;
+      border-bottom: 5px solid #b35eb1;
+      box-shadow:
+        0 4px 0 #8e4c8d,
+        0 6px 8px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    html[data-theme="light"] .keycap.key-m .k-sub {
+      color: #724b78;
+    }
+
+    html[data-theme="light"] .keycap.key-m:active {
+      box-shadow:
+        0 1px 0 #8e4c8d,
+        0 2px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    html[data-theme="light"] .keycap.key-sun {
+      border-color: #b8dff0;
+      border-top-color: #ffffff;
+    }
+
+    html[data-theme="light"] .keycap.key-sun .k-glyph {
+      color: #8a5a0a;
+    }
+
+    html[data-theme="light"] .keycap.key-sun .k-sub {
+      color: #8c6b2a;
+    }
+
+    html[data-theme="light"] .lever-bay {
+      background: linear-gradient(180deg, #1b1e25, #232730);
+      border-color: #363c48;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.72);
+    }
+
+    html[data-theme="light"] .lever-bay:hover {
+      border-color: #5d6a82;
+    }
+
+    html[data-theme="light"] .lever-slot {
+      background: #0a0c10;
+      border-color: #333946;
+    }
+
+    html[data-theme="light"] .lever-stem {
+      background: linear-gradient(90deg, #8b95a5, #ffffff 45%, #656e7d);
+    }
+
+    html[data-theme="light"] .lever-knob {
+      background: radial-gradient(circle at 34% 28%, #ffffff 0%, #eaeef5 36%, #b29fa6 76%, #43393e 100%);
+      border: 1px solid #f7f9fc;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] .lever-lbl {
+      color: #d5ecf7;
+    }
+
+    html[data-theme="light"] .ditoo-chin {
+      color: #9aa3b2;
+    }
+
     .sim-presets {
       display: flex;
       flex-wrap: wrap;
@@ -989,10 +1118,107 @@
       color: var(--code-text);
     }
 
+    /* Hardware Photo Showcase & Credits */
+    .photo-showcase {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+    }
+
+    @media (max-width: 860px) {
+      .photo-showcase { grid-template-columns: 1fr; }
+    }
+
+    .photo-frame {
+      margin: 0;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .photo-caption {
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .credit-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      color: var(--lead-text);
+      margin-bottom: 18px;
+    }
+
+    .credit-box a,
+    footer a,
+    .setup-links a {
+      color: var(--ditoo-title-color);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .credit-box a:hover,
+    footer a:hover,
+    .setup-links a:hover {
+      text-decoration: underline;
+    }
+
+    .invite-callout {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.92rem;
+      color: var(--lead-text);
+      margin-top: 14px;
+    }
+
+    .setup-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .bruce-footer {
+      max-width: 1140px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .bruce-footer img {
+      image-rendering: pixelated;
+      max-width: 100%;
+      height: auto;
+    }
+
     footer {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 24px 20px 50px;
+      padding: 24px 20px 26px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.86rem;
@@ -1013,12 +1239,13 @@
           <span style="background: var(--green);"></span>
           <span style="background: var(--orange);"></span>
         </span>
-        openBrushograph × Divoom Ditoo
+        openBrušograf × 16×16 Pixel Commander
       </div>
       <div class="nav-right">
         <nav class="nav-links">
+          <a href="#setup">Real Setup</a>
           <a href="#overview">How It Works</a>
-          <a href="#menu">10-Slot Menu</a>
+          <a href="#menu">11-Slot Menu</a>
           <a href="#screens">All Screens</a>
           <a href="#sound">Music &amp; Voices</a>
           <a href="#versions">Versions &amp; CLI</a>
@@ -1046,15 +1273,28 @@
           <span class="pill"><span class="dot" style="background: var(--cyan);"></span>16×16 Live Paint Tracker</span>
           <span class="pill"><span class="dot" style="background: var(--pink);"></span>Chiptune Synth + 20 Voices</span>
         </div>
-        <h1>A Watercolor Painting Robot Driven by a 16×16 Arcade Speaker</h1>
+        <h1>openBrušograf meets 16×16 Pixel Commander</h1>
         <p class="lead">
-          No laptop, no cloud login, no phone app. An ESP32 links the <strong>openBrushograph ("mikro")</strong>
-          watercolor plotter to a <strong>Divoom Ditoo</strong> pixel-art Bluetooth speaker — turning its tiny joystick
-          lever and keys into a standalone gallery controller that draws, sings, and talks in 7 languages.
+          The <strong>openBrušograf</strong> is a fully open-source hardware/software, super low-cost DIY kit built to get
+          everybody started playing with robotic painting machines — designed for regular brushes and watercolours, and
+          easy to extend to pens, cameras, or whatever tool heads you imagine.
         </p>
+        <p class="lead">
+          <strong>openBrušograf × 16×16 Pixel Commander</strong> turns the open-source robotic watercolour painter into a
+          self-contained, playable museum installation without a laptop, phone app, or cloud connection. It hacks the
+          Bluetooth channel of a cute commercial speaker (<strong>Divoom Ditoo</strong>) into a tactile control panel and
+          live 16×16 display — making chiptune sounds and multilingual voices while painting.
+        </p>
+        <div class="credit-box">
+          Collaboratively developed under the guidance of <strong>Dominik Mahnič</strong> (the Maister Brušologist), together
+          with <strong>dusjagr</strong>, <strong>Stahl</strong>, <strong>Gandalf</strong>, and the <strong>SGMK / openBrushograph</strong>
+          community — <a href="https://openbrushograph.github.io/" target="_blank" rel="noopener">openbrushograph.github.io</a>
+          · <a href="https://wiki.sgmk-ssam.ch/wiki/Brushograph" target="_blank" rel="noopener">SGMK Wiki</a>
+        </div>
         <div class="cta-row">
-          <a class="btn-primary" href="#menu">Explore the 10-Slot Menu</a>
-          <a class="btn-ghost" href="#sound">See Music &amp; Voices</a>
+          <a class="btn-primary" href="#menu">Explore the 11-Slot Menu</a>
+          <a class="btn-ghost" href="#setup">See the Real Setup</a>
+          <a class="btn-ghost" href="#sound">Music &amp; Voices</a>
         </div>
       </div>
 
@@ -1125,6 +1365,39 @@
       </div>
     </div>
 
+    <!-- REAL HARDWARE PHOTO SHOWCASE -->
+    <section id="setup" style="margin-top: 44px;">
+      <h2>The Real Installation: openBrušograf “mikro” × Divoom Ditoo</h2>
+      <p class="sub">
+        Two small open-source boxes sitting side by side on a table: the DIY 3D-printed watercolour plotter and its hacked 16×16 Bluetooth arcade commander.
+      </p>
+
+      <div class="photo-showcase">
+        <figure class="photo-frame">
+          <img src="photos/brushograph_ditoo_setup.jpg" alt="White Classic Divoom Ditoo connected to the openBrushograph mikro watercolor plotter on a workbench" />
+          <figcaption class="photo-caption">
+            Real bench setup: White Divoom Ditoo showing Slot #1 blueprint preview alongside openBrušograf “mikro”, custom FluidNC controller board, and the 5-pot watercolour palette.
+          </figcaption>
+        </figure>
+
+        <div>
+          <h3>What You Are Looking At</h3>
+          <ul class="legend-list" style="margin-top: 12px;">
+            <li><span class="swatch" style="background: #d8f3fc;"></span><span><strong>16×16 Pixel Commander (left):</strong> A Classic White Divoom Ditoo receiving live pixel frames and audio over hacked Classic Bluetooth while sending its mechanical key &amp; pull-lever presses back.</span></li>
+            <li><span class="swatch" style="background: #f5dc28;"></span><span><strong>3D-Printed Rack-and-Pinion Plotter (right):</strong> Lightweight X/Y/Z brush gantry driven by affordable 28BYJ-48 steppers and custom DIY controller electronics running FluidNC.</span></li>
+            <li><span class="swatch" style="background: #87d7ff;"></span><span><strong>Water + 4 Brusho Pans (bottom front):</strong> The brush rinses in the water cup on the left before dipping into four vivid watercolour pots — tracked both visually and musically in real time.</span></li>
+          </ul>
+          <div class="invite-callout">
+            <strong>Give it a try!</strong> Use <code>←</code> / <code>→</code> to browse paintings and sound modes, pull the little <strong>Lever</strong> to start (or pause), use <code>+</code> / <code>−</code> to change the volume, and press <code>☼</code> to preview the path — or tap <code>☼</code> twice to stop.
+          </div>
+          <div class="setup-links">
+            <a href="https://openbrushograph.github.io/" target="_blank" rel="noopener">🌐 openBrushograph Tools &amp; Web Painter →</a>
+            <a href="https://wiki.sgmk-ssam.ch/wiki/Brushograph" target="_blank" rel="noopener">📖 SGMK Brushograph Wiki →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- OVERVIEW / HOW IT WORKS -->
     <section id="overview">
       <h2>How It Works (3 Boxes, Zero Cloud)</h2>
@@ -1171,19 +1444,19 @@
       </div>
     </section>
 
-    <!-- 10-SLOT MENU & CONTROLS -->
+    <!-- 11-SLOT MENU & CONTROLS -->
     <section id="menu">
-      <h2>The 10-Slot Arcade Menu &amp; Button Controls</h2>
+      <h2>The 11-Slot Arcade Menu &amp; Button Controls</h2>
       <p class="sub">
-        You never need a phone or laptop during an exhibition. Browse <strong>7 curated Brushograph paintings</strong> plus <strong>Home, Auto-Loop, and Sonify</strong> right from the Ditoo.
+        You never need a phone or laptop during an exhibition. Browse <strong>8 curated Brushograph paintings</strong> plus <strong>Home, Auto-Loop, and Sonify</strong> right from the Ditoo.
       </p>
 
       <div class="grid-3" style="margin-bottom: 24px;">
         <div class="card">
-          <h3>In Menu (10 Slots)</h3>
-          <div class="btn-row"><kbd>◀ / ▶</kbd><span>Browse the 10 carousel tiles (7 painting dots + gap + 3 control dots at the bottom).</span></div>
-          <div class="btn-row"><kbd>LEVER</kbd><span>Launch painting (#1–#7), run 12-step Home (#8), toggle Auto-Loop (#9), or cycle Sonify mode (#10).</span></div>
-          <div class="btn-row"><kbd>☼ SUN</kbd><span>On #1–#7: toggle real cyan G-code blueprint preview. On #8–#10: speak a random funny TTS quote!</span></div>
+          <h3>In Menu (11 Slots)</h3>
+          <div class="btn-row"><kbd>◀ / ▶</kbd><span>Browse the 11 carousel tiles (8 painting dots + gap + 3 control dots at the bottom).</span></div>
+          <div class="btn-row"><kbd>LEVER</kbd><span>Launch painting (#1–#8), run 12-step Home (#9), toggle Auto-Loop (#10), or cycle Sonify mode (#11).</span></div>
+          <div class="btn-row"><kbd>☼ SUN</kbd><span>On #1–#8: toggle real cyan G-code blueprint preview. On #9–#11: speak a random funny TTS quote!</span></div>
           <div class="btn-row"><kbd>+ / −</kbd><span>Step Ditoo speaker volume (keeps LEDs bright) with quick meter bar.</span></div>
         </div>
 
@@ -1199,13 +1472,13 @@
           <h3>In Alarm / Done</h3>
           <div class="btn-row"><kbd>LEVER</kbd><span>In <code>ALARM</code>: sends FluidNC <code>$X</code> unlock. In <code>DONE</code>: launches next queued painting.</span></div>
           <div class="btn-row"><kbd>☼ SUN</kbd><span>In <code>ALARM</code>: also sends <code>$X</code> unlock.</span></div>
-          <div class="btn-row"><kbd>AUTO-LOOP</kbd><span>Off at boot for motor safety. Toggle Slot #9 ON for hands-free 25 s cooldown gallery looping.</span></div>
+          <div class="btn-row"><kbd>AUTO-LOOP</kbd><span>Off at boot for motor safety. Toggle Slot #10 ON for hands-free 25 s cooldown gallery looping.</span></div>
         </div>
       </div>
 
-      <h3>All 10 Menu Slots (Real 16×16 Matrix Screenshots)</h3>
+      <h3>All 11 Menu Slots (Real 16×16 Matrix Screenshots)</h3>
       <p class="sub">
-        Row <code>y=15</code> shows all 10 slots (7 left dots for paintings #1–#7, gap, 3 cyan dots for Home / Auto-Loop / Sonify), or turns into a green countdown bar when Auto-Loop is ON.
+        Row <code>y=15</code> shows all 11 slots (8 left dots for paintings #1–#8, gap, 3 cyan dots for Home / Auto-Loop / Sonify), or turns into a green countdown bar when Auto-Loop is ON.
       </p>
 
       <div class="grid-gallery">
@@ -1218,7 +1491,7 @@
         <div class="shot-card">
           <div class="shot-img-wrap"><img src="screenshots/06_menu_blueprint.png" alt="Menu Slot 1 Blueprint Preview" /></div>
           <div class="shot-title">Blueprint Mode <span class="badge b-cyan">☼ View</span></div>
-          <p class="shot-desc">Pressing <strong>☼</strong> on any painting #1–#7 shows its real G-code path fetched over HTTP, plus the 5 paint pots.</p>
+          <p class="shot-desc">Pressing <strong>☼</strong> on any painting #1–#8 shows its real G-code path fetched over HTTP, plus the 5 paint pots.</p>
         </div>
 
         <div class="shot-card">
@@ -1258,32 +1531,38 @@
         </div>
 
         <div class="shot-card">
-          <div class="shot-img-wrap"><img src="screenshots/07_menu_4_home.png" alt="Menu Slot 8 Home" /></div>
-          <div class="shot-title">Slot 8: Home <span class="badge b-cyan">12-Step</span></div>
+          <div class="shot-img-wrap"><img src="screenshots/05f_menu_8_logo_mikro.png" alt="Menu Slot 8 LogoMikro" /></div>
+          <div class="shot-title">Slot 8: LogoMikro <span class="badge b-cyan">#8</span></div>
+          <p class="shot-desc">Brushograph <strong>B</strong> + watercolor brush logo for <code>/logo_mikro_sd.gcode</code> (98.9 KB).</p>
+        </div>
+
+        <div class="shot-card">
+          <div class="shot-img-wrap"><img src="screenshots/07_menu_4_home.png" alt="Menu Slot 9 Home" /></div>
+          <div class="shot-title">Slot 9: Home <span class="badge b-cyan">12-Step</span></div>
           <p class="shot-desc">Pull <strong>Lever</strong> to run the exact 12-step Mikro calibration sequence without starting a painting. Press <strong>☼</strong> for a random quote!</p>
         </div>
 
         <div class="shot-card">
-          <div class="shot-img-wrap"><img src="screenshots/08_menu_5_autoloop.png" alt="Menu Slot 9 Auto-Loop" /></div>
-          <div class="shot-title">Slot 9: Auto-Loop <span class="badge b-green">Exhibition</span></div>
+          <div class="shot-img-wrap"><img src="screenshots/08_menu_5_autoloop.png" alt="Menu Slot 10 Auto-Loop" /></div>
+          <div class="shot-title">Slot 10: Auto-Loop <span class="badge b-green">Exhibition</span></div>
           <p class="shot-desc">Pull <strong>Lever</strong> to toggle unattended looping ON (green, shows bottom cooldown bar) or OFF (amber).</p>
         </div>
 
         <div class="shot-card">
-          <div class="shot-img-wrap"><img src="screenshots/09_menu_6_sonify_pent.png" alt="Menu Slot 10 Sonify Pentatonic" /></div>
-          <div class="shot-title">Slot 10: Pentatonic <span class="badge b-green">♫ Mode 1</span></div>
+          <div class="shot-img-wrap"><img src="screenshots/09_menu_6_sonify_pent.png" alt="Menu Slot 11 Sonify Pentatonic" /></div>
+          <div class="shot-title">Slot 11: Pentatonic <span class="badge b-green">♫ Mode 1</span></div>
           <p class="shot-desc">Cyan musical note + green dot: musical pot-tuned pentatonic scales &amp; water bubbles while painting.</p>
         </div>
 
         <div class="shot-card">
-          <div class="shot-img-wrap"><img src="screenshots/10_menu_6_sonify_raw.png" alt="Menu Slot 10 Sonify Raw XYZ" /></div>
-          <div class="shot-title">Slot 10: Raw XYZ <span class="badge b-yellow">♫ Mode 2</span></div>
+          <div class="shot-img-wrap"><img src="screenshots/10_menu_6_sonify_raw.png" alt="Menu Slot 11 Sonify Raw XYZ" /></div>
+          <div class="shot-title">Slot 11: Raw XYZ <span class="badge b-yellow">♫ Mode 2</span></div>
           <p class="shot-desc">Magenta note + yellow dot: unquantized <code>220–880 Hz</code> pitch &amp; harmonic interval tracking raw CNC coordinates.</p>
         </div>
 
         <div class="shot-card">
-          <div class="shot-img-wrap"><img src="screenshots/11_menu_6_sonify_off.png" alt="Menu Slot 10 Sonify Off" /></div>
-          <div class="shot-title">Slot 10: Sonify OFF <span class="badge b-red">♫ Mode 0</span></div>
+          <div class="shot-img-wrap"><img src="screenshots/11_menu_6_sonify_off.png" alt="Menu Slot 11 Sonify Off" /></div>
+          <div class="shot-title">Slot 11: Sonify OFF <span class="badge b-red">♫ Mode 0</span></div>
           <p class="shot-desc">Grey note + red dot: mutes continuous painting synth while keeping UI arcade clicks &amp; TTS voices.</p>
         </div>
       </div>
@@ -1579,7 +1858,7 @@
               <td><code>firmware_esp32_classic_sonify/</code></td>
               <td>ESP32 Dev (<code>/dev/ttyUSB0</code>)</td>
               <td>Classic Ditoo SPP + AVRCP + A2DP</td>
-              <td><strong>Full Edition:</strong> 10-slot menu (7 paintings), Arcade SFX, Live Sonification (<code>♫</code>) &amp; 20 TTS Voices</td>
+              <td><strong>Full Museum Edition:</strong> 11-slot menu (8 paintings), Arcade SFX, Live Sonification (<code>♫</code>), 20 TTS Voices &amp; Wi-Fi/A2DP/WDT self-healing</td>
             </tr>
           </tbody>
         </table>
@@ -1593,12 +1872,13 @@ pio device monitor -d firmware_esp32_classic_sonify</pre>
         </div>
         <div class="card">
           <h3>Safe Audio &amp; Test Commands (No Motor Motion)</h3>
-          <pre>sonify demo       # 12s simulated watercolor soundscape
+          <pre>select 8          # queue #8 LogoMikro in menu
+sonify demo       # 12s simulated watercolor soundscape
 sonify mode 1     # 0=OFF, 1=PENTATONIC, 2=RAW_XYZ
 say random        # speak one of the 20 TTS statements
 say list          # print all 20 embedded voice clips
-sfx launch        # audition retro arcade UI effects
-audio gain 65     # tune SFX, sonify gain, voice gain
+wifi bounce       # test live Wi-Fi &amp; Telnet recovery
+a2d restart       # test Bluetooth audio recovery
 dry on            # test physical buttons with motors locked</pre>
         </div>
       </div>
@@ -1606,9 +1886,19 @@ dry on            # test physical buttons with motors locked</pre>
   </main>
 
   <footer>
-    <span><strong>openBrushograph × Divoom Ditoo Showcase</strong> · Built for local, offline robotic painting &amp; playful sound.</span>
-    <span>Project docs · <code>docs/index.html</code></span>
+    <span><strong>openBrušograf × 16×16 Pixel Commander</strong> · Built for local, offline robotic painting &amp; playful sound (SGMK).</span>
+    <span>
+      <a href="https://openbrushograph.github.io/" target="_blank" rel="noopener">openbrushograph.github.io</a> ·
+      <a href="https://github.com/openBrushograph" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://wiki.sgmk-ssam.ch/wiki/Brushograph" target="_blank" rel="noopener">SGMK Wiki</a>
+    </span>
   </footer>
+  <div class="bruce-footer">
+    <a href="https://dusseiller.ch/" target="_blank" rel="noopener">
+      <img src="artwork/c64_bruce_showdown.gif" alt="Bruce Lee Showdown" />
+    </a>
+    <div style="margin-top: 6px;"><em>Bruce Lee rules · Open source — hack, remix, share.</em></div>
+  </div>
 
   <script>
     (function () {
@@ -1687,9 +1977,20 @@ dry on            # test physical buttons with motors locked</pre>
         "#5 DusjagrQuad",
         "#6 TeslaSig",
         "#7 GenRibbon",
-        "#8 HOME (12-step)",
-        "#9 AUTO-LOOP",
-        "#10 SONIFY ♫",
+        "#8 LogoMikro",
+        "#9 HOME (12-step)",
+        "#10 AUTO-LOOP",
+        "#11 SONIFY ♫",
+      ];
+
+      const B_GLYPH = [
+        0b11110,
+        0b10001,
+        0b10001,
+        0b11110,
+        0b10001,
+        0b10001,
+        0b11110,
       ];
 
       const SONIFY_NAMES = ["OFF", "PENTATONIC", "RAW_XYZ"];
@@ -1763,8 +2064,16 @@ dry on            # test physical buttons with motors locked</pre>
         }
       }
 
+      function drawBrushographB(buf, ox, oy, r, g, b) {
+        for (let row = 0; row < 7; row++) {
+          for (let col = 0; col < 5; col++) {
+            if (B_GLYPH[row] & (1 << (4 - col))) px(buf, ox + col, oy + row, r, g, b);
+          }
+        }
+      }
+
       function paintIcon(buf, idx) {
-        idx = ((idx % 7) + 7) % 7;
+        idx = ((idx % 8) + 8) % 8;
         if (idx === 0) {
           clr(buf, 4, 12, 6);
           rect(buf, 0, 14, 15, 15, 24, 58, 22);
@@ -1855,7 +2164,7 @@ dry on            # test physical buttons with motors locked</pre>
           px(buf, 6, 12, 240, 250, 255);
           px(buf, 3, 4, 40, 220, 255);
           px(buf, 12, 11, 40, 220, 255);
-        } else {
+        } else if (idx === 6) {
           clr(buf, 6, 12, 22);
           rect(buf, 4, 1, 9, 2, 40, 220, 255);
           rect(buf, 7, 3, 11, 4, 25, 135, 255);
@@ -1865,6 +2174,19 @@ dry on            # test physical buttons with motors locked</pre>
           rect(buf, 3, 10, 7, 11, 255, 120, 15);
           rect(buf, 5, 12, 10, 13, 255, 120, 15);
           rect(buf, 8, 13, 12, 14, 255, 215, 40);
+        } else {
+          clr(buf, 6, 10, 24);
+          border(buf, 20, 75, 120);
+          drawBrushographB(buf, 6, 3, 235, 245, 255);
+          px(buf, 11, 4, 255, 235, 60);
+          px(buf, 12, 3, 255, 235, 60);
+          px(buf, 13, 2, 190, 120, 45);
+          px(buf, 3, 8, 135, 215, 255);
+          px(buf, 3, 9, 135, 215, 255);
+          rect(buf, 2, 11, 4, 12, 245, 35, 130);
+          rect(buf, 5, 11, 7, 12, 25, 135, 255);
+          rect(buf, 8, 11, 10, 12, 35, 225, 85);
+          rect(buf, 11, 11, 13, 12, 255, 120, 15);
         }
       }
 
@@ -1874,8 +2196,8 @@ dry on            # test physical buttons with motors locked</pre>
         const now = Date.now();
 
         if (state.mode === "menu") {
-          const slot = state.slot % 10;
-          if (slot < 7) {
+          const slot = state.slot % 11;
+          if (slot < 8) {
             if (state.blueprint) {
               clr(buf, 4, 8, 18);
               border(buf, 18, 38, 68);
@@ -1896,7 +2218,7 @@ dry on            # test physical buttons with motors locked</pre>
             digit(buf, 1, 1, slot + 1, 255, 255, 255);
             if (Math.floor(st / 2) % 2 === 0) px(buf, 14, 1, 35, 225, 85);
             else px(buf, 14, 1, 18, 85, 35);
-          } else if (slot === 7) {
+          } else if (slot === 8) {
             clr(buf, 4, 10, 24);
             border(buf, 0, 145, 195);
             rect(buf, 5, 3, 6, 10, 235, 245, 255);
@@ -1907,7 +2229,7 @@ dry on            # test physical buttons with motors locked</pre>
             px(buf, 2, 13, 255, 220, 40);
             px(buf, 3, 13, 255, 220, 40);
             px(buf, 2, 12, 255, 220, 40);
-          } else if (slot === 8) {
+          } else if (slot === 9) {
             clr(buf, 6, 10, 20);
             border(buf, 18, 38, 68);
             const c = state.autoLoop ? [35, 225, 85] : [255, 165, 20];
@@ -1954,10 +2276,10 @@ dry on            # test physical buttons with motors locked</pre>
             const fill = (st % 14) + 1;
             for (let x = 1; x <= fill; x++) px(buf, x, 15, 35, 225, 85);
           } else {
-            const dots = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12];
-            for (let i = 0; i < 10; i++) {
+            const dots = [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13];
+            for (let i = 0; i < 11; i++) {
               if (i === slot) px(buf, dots[i], 15, 255, 220, 40);
-              else if (i < 7) px(buf, dots[i], 15, 55, 65, 90);
+              else if (i < 8) px(buf, dots[i], 15, 55, 65, 90);
               else px(buf, dots[i], 15, 35, 85, 105);
             }
           }
@@ -2087,11 +2409,11 @@ dry on            # test physical buttons with motors locked</pre>
           setStatus("Speaker Volume", state.vol + "% (Ditoo LED brightness stays at 100%).");
         } else if (state.mode === "menu") {
           if (act === "prev" || act === "next") {
-            state.slot = (state.slot + (act === "next" ? 1 : 9)) % 10;
+            state.slot = (state.slot + (act === "next" ? 1 : 10)) % 11;
             playBlip(act === "next" ? [659, 880] : [784, 659], 40);
             setStatus("MENU Slot " + SLOT_NAMES[state.slot], "Pull Lever to activate, or press ☼ Sun.");
           } else if (act === "sun") {
-            if (state.slot < 7) {
+            if (state.slot < 8) {
               state.blueprint = !state.blueprint;
               playBlip([1046, 1568], 55);
               setStatus("Blueprint Preview " + (state.blueprint ? "ON" : "OFF"), "Toggles between pixel icon and real HTTP G-code strokes.");
@@ -2100,16 +2422,16 @@ dry on            # test physical buttons with motors locked</pre>
               setStatus("Random TTS Quote!", "\"Precision! This is the true Lacanian brush, and so on!\"");
             }
           } else if (act === "lever") {
-            if (state.slot < 7) {
+            if (state.slot < 8) {
               playBlip([659, 784, 988, 1319], 70);
               state.mode = "paint";
               state.paintTick = 0;
               highlightPreset("paint");
               setStatus("Launched " + SLOT_NAMES[state.slot], "Live painting tracker + pentatonic sonification running.");
-            } else if (state.slot === 7) {
+            } else if (state.slot === 8) {
               playBlip([880, 659, 523], 75);
               setStatus("12-Step Homing", "Running physical calibration sequence & rising homing pings.");
-            } else if (state.slot === 8) {
+            } else if (state.slot === 9) {
               state.autoLoop = !state.autoLoop;
               playBlip(state.autoLoop ? [523, 784] : [784, 523], 65);
               setStatus("AUTO-LOOP " + (state.autoLoop ? "ON" : "OFF"), "25 s exhibition cooldown bar between paintings.");
@@ -2134,7 +2456,7 @@ dry on            # test physical buttons with motors locked</pre>
           } else if (act === "prev" || act === "next") {
             state.peekUntil = Date.now() + 1500;
             playBlip([659, 880], 40);
-            setStatus("1.5 s Info Peek", "Briefly shows active painting (" + SLOT_NAMES[state.slot < 7 ? state.slot : 0] + ") while brush trail keeps recording.");
+            setStatus("1.5 s Info Peek", "Briefly shows active painting (" + SLOT_NAMES[state.slot < 8 ? state.slot : 0] + ") while brush trail keeps recording.");
           }
         } else if (state.mode === "pause") {
           if (act === "lever") {
@@ -2154,7 +2476,7 @@ dry on            # test physical buttons with motors locked</pre>
             state.mode = "menu";
             highlightPreset("menu");
             playBlip([698, 587, 440], 80);
-            setStatus("STOP & HOME Confirmed", "SD job stopped cleanly, returning to 10-slot Menu.");
+            setStatus("STOP & HOME Confirmed", "SD job stopped cleanly, returning to 11-slot Menu.");
           }
         } else if (state.mode === "alarm") {
           if (act === "lever" || act === "sun") {
@@ -2168,7 +2490,7 @@ dry on            # test physical buttons with motors locked</pre>
             state.mode = "menu";
             highlightPreset("menu");
             playBlip([659, 880], 45);
-            setStatus("Ready for Next Artwork", "Returned to 10-slot Menu.");
+            setStatus("Ready for Next Artwork", "Returned to 11-slot Menu.");
           }
         }
         renderFrame();

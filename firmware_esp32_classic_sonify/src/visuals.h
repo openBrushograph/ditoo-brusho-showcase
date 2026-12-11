@@ -20,8 +20,8 @@ enum ShowcaseScreen : uint8_t {
 
 namespace visuals {
 
-static constexpr uint8_t PAINTING_COUNT  = 7;
-static constexpr uint8_t MENU_SLOT_COUNT = 10;  // 0..6 paintings, 7=HOME, 8=AUTO-LOOP, 9=SONIFY
+static constexpr uint8_t PAINTING_COUNT  = 8;
+static constexpr uint8_t MENU_SLOT_COUNT = 11;  // 0..7 paintings, 8=HOME, 9=AUTO-LOOP, 10=SONIFY
 
 enum MikroPot : uint8_t {
     POT_NONE  = 0,
@@ -136,7 +136,7 @@ inline void drawBrushographB(uint8_t rgb[256][3], int ox, int oy, uint8_t r, uin
     }
 }
 
-// Crisp 16x16 pixel-art previews for the 7 curated paintings (<= 6 colors each)
+// Crisp 16x16 pixel-art previews for the 8 curated paintings (<= 6 colors each)
 inline void renderPaintingIcon(uint8_t rgb[256][3], uint8_t paintingIdx) {
     uint8_t idx = paintingIdx % PAINTING_COUNT;
     if (idx == 0) {
@@ -257,7 +257,7 @@ inline void renderPaintingIcon(uint8_t rgb[256][3], uint8_t paintingIdx) {
         // Twin cyan sparks
         setPx(rgb, 3, 4, 40, 220, 255);
         setPx(rgb, 12, 11, 40, 220, 255);
-    } else {
+    } else if (idx == 6) {
         // #7 GenRibbon: sweeping multi-band S-curve watercolor ribbon
         clearPx(rgb, 6, 12, 22);
         // Upper cyan + electric blue arc (y=1..5)
@@ -271,6 +271,23 @@ inline void renderPaintingIcon(uint8_t rgb[256][3], uint8_t paintingIdx) {
         fillRect(rgb, 3, 10, 7, 11, 255, 120, 15);
         fillRect(rgb, 5, 12, 10, 13, 255, 120, 15);
         fillRect(rgb, 8, 13, 12, 14, 255, 215, 40);
+    } else {
+        // #8 LogoMikro: openBrushograph 'B' monogram + gold brush + water drop + 4-color Brusho bar
+        clearPx(rgb, 6, 10, 24);
+        drawBorder(rgb, 20, 75, 120);
+        drawBrushographB(rgb, 6, 3, 235, 245, 255);
+        // Diagonal gold brush tip & wood handle
+        setPx(rgb, 11, 4, 255, 235, 60);
+        setPx(rgb, 12, 3, 255, 235, 60);
+        setPx(rgb, 13, 2, 190, 120, 45);
+        // Water droplet accent
+        setPx(rgb, 3, 8, 135, 215, 255);
+        setPx(rgb, 3, 9, 135, 215, 255);
+        // 4-color Brusho watercolor bar
+        fillRect(rgb, 2, 11, 4, 12, 245, 35, 130);
+        fillRect(rgb, 5, 11, 7, 12, 25, 135, 255);
+        fillRect(rgb, 8, 11, 10, 12, 35, 225, 85);
+        fillRect(rgb, 11, 11, 13, 12, 255, 120, 15);
     }
 }
 
@@ -382,7 +399,7 @@ inline void renderMenu(
             renderPaintingIcon(rgb, slot);
         }
 
-        // Top-left dark badge + white numeral (1..7)
+        // Top-left dark badge + white numeral (1..8)
         fillRect(rgb, 0, 0, 4, 6, 6, 6, 14);
         drawSmallDigit(rgb, 1, 1, slot + 1, 255, 255, 255);
 
@@ -472,7 +489,7 @@ inline void renderMenu(
         setPx(rgb, 15, 0, 40, 220, 255);
     }
 
-    // Bottom row y=15: loop cooldown bar when autoLoop ON, else 10-dot menu page indicator (7 paintings + gap + 3 controls)
+    // Bottom row y=15: loop cooldown bar when autoLoop ON, else 11-dot menu page indicator (8 paintings + gap + 3 controls)
     if (autoLoop) {
         setPx(rgb, 15, 0, 35, 225, 85);
         int fill = constrain(static_cast<int>(roundf(cooldownFrac * 14.0f)), 0, 14);
@@ -480,7 +497,7 @@ inline void renderMenu(
             setPx(rgb, x, 15, 35, 225, 85);
         }
     } else {
-        static const int DOTS[MENU_SLOT_COUNT] = {2, 3, 4, 5, 6, 7, 8, 10, 11, 12};
+        static const int DOTS[MENU_SLOT_COUNT] = {2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13};
         for (int i = 0; i < MENU_SLOT_COUNT; ++i) {
             if (i == slot) {
                 setPx(rgb, DOTS[i], 15, 255, 220, 40);
@@ -714,7 +731,7 @@ inline void renderPainting(
         setPx(rgb, px, py, 235, 245, 255);
     }
 
-    // 5) Top-right yellow dots showing active painting #1..#7
+    // 5) Top-right yellow dots showing active painting #1..#8
     uint8_t count = (paintingIdx % PAINTING_COUNT) + 1;
     for (uint8_t i = 0; i < count; ++i) {
         setPx(rgb, 14 - i, 0, 255, 245, 60);

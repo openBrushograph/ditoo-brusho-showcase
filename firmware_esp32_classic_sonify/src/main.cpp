@@ -18,7 +18,7 @@ struct ShowcasePainting {
     uint8_t iconId;
 };
 
-static constexpr uint8_t PLAYLIST_COUNT = 7;
+static constexpr uint8_t PLAYLIST_COUNT = 8;
 static const ShowcasePainting PLAYLIST[PLAYLIST_COUNT] = {
     {"/RandenTree_mikro.gcode",       "RandenTree",  0},
     {"/ebuka.gcode",                  "Ebuka",       1},
@@ -27,6 +27,7 @@ static const ShowcasePainting PLAYLIST[PLAYLIST_COUNT] = {
     {"/dusjagr_quad_processed.gcode", "DusjagrQuad", 4},
     {"/tesla_sig_bl.gcode",           "TeslaSig",    5},
     {"/generative_ribbon.gcode",      "GenRibbon",   6},
+    {"/logo_mikro_sd.gcode",          "LogoMikro",   7},
 };
 
 namespace {
@@ -1259,7 +1260,7 @@ void handleSerialLine(const char *cmd) {
             }
         }
     } else {
-        Serial.println("[CLI] Commands: prev | next | lever | go | sun | bri <25..100> | select <1..7> | home | stop | pause | resume | preview | list | status | run <idx|path> | loop on|off | dry on|off | hold | unlock | bt | wifi bounce | reboot | a2d [start|stop|restart] | audio on|off | audio gain <10..100> | sonify <on|off|mode 0..2|gain 10..100|demo|stop> | say [list|random|0..19] | voice <on|off|gain 10..100> | sfx <name>");
+        Serial.println("[CLI] Commands: prev | next | lever | go | sun | bri <25..100> | select <1..8> | home | stop | pause | resume | preview | list | status | run <idx|path> | loop on|off | dry on|off | hold | unlock | bt | wifi bounce | reboot | a2d [start|stop|restart] | audio on|off | audio gain <10..100> | sonify <on|off|mode 0..2|gain 10..100|demo|stop> | say [list|random|0..19] | voice <on|off|gain 10..100> | sfx <name>");
     }
     Serial.flush();
 }

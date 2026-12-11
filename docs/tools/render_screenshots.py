@@ -91,7 +91,7 @@ def draw_brushograph_b(rgb: list[tuple[int, int, int]], ox: int, oy: int, r: int
 
 
 def render_painting_icon(rgb: list[tuple[int, int, int]], idx: int) -> None:
-    idx %= 7
+    idx %= 8
     if idx == 0:
         clear_px(rgb, 4, 12, 6)
         fill_rect(rgb, 0, 14, 15, 15, 24, 58, 22)
@@ -182,7 +182,7 @@ def render_painting_icon(rgb: list[tuple[int, int, int]], idx: int) -> None:
         set_px(rgb, 6, 12, 240, 250, 255)
         set_px(rgb, 3, 4, 40, 220, 255)
         set_px(rgb, 12, 11, 40, 220, 255)
-    else:
+    elif idx == 6:
         clear_px(rgb, 6, 12, 22)
         fill_rect(rgb, 4, 1, 9, 2, 40, 220, 255)
         fill_rect(rgb, 7, 3, 11, 4, 25, 135, 255)
@@ -192,6 +192,19 @@ def render_painting_icon(rgb: list[tuple[int, int, int]], idx: int) -> None:
         fill_rect(rgb, 3, 10, 7, 11, 255, 120, 15)
         fill_rect(rgb, 5, 12, 10, 13, 255, 120, 15)
         fill_rect(rgb, 8, 13, 12, 14, 255, 215, 40)
+    else:
+        clear_px(rgb, 6, 10, 24)
+        draw_border(rgb, 20, 75, 120)
+        draw_brushograph_b(rgb, 6, 3, 235, 245, 255)
+        set_px(rgb, 11, 4, 255, 235, 60)
+        set_px(rgb, 12, 3, 255, 235, 60)
+        set_px(rgb, 13, 2, 190, 120, 45)
+        set_px(rgb, 3, 8, 135, 215, 255)
+        set_px(rgb, 3, 9, 135, 215, 255)
+        fill_rect(rgb, 2, 11, 4, 12, 245, 35, 130)
+        fill_rect(rgb, 5, 11, 7, 12, 25, 135, 255)
+        fill_rect(rgb, 8, 11, 10, 12, 35, 225, 85)
+        fill_rect(rgb, 11, 11, 13, 12, 255, 120, 15)
 
 
 def make_tree_preview_mask() -> list[int]:
@@ -290,8 +303,8 @@ def render_menu(
     preview_mask: list[int] | None = None,
 ) -> list[tuple[int, int, int]]:
     rgb = make_canvas()
-    slot %= 10
-    if slot < 7:
+    slot %= 11
+    if slot < 8:
         if show_blueprint and preview_mask:
             clear_px(rgb, 4, 8, 18)
             border_color = (18, 38, 68)
@@ -313,7 +326,7 @@ def render_menu(
             set_px(rgb, 14, 1, 35, 225, 85)
         else:
             set_px(rgb, 14, 1, 18, 85, 35)
-    elif slot == 7:
+    elif slot == 8:
         clear_px(rgb, 4, 10, 24)
         draw_border(rgb, 0, 145, 195)
         fill_rect(rgb, 5, 3, 6, 10, 235, 245, 255)
@@ -324,7 +337,7 @@ def render_menu(
         set_px(rgb, 2, 13, 255, 220, 40)
         set_px(rgb, 3, 13, 255, 220, 40)
         set_px(rgb, 2, 12, 255, 220, 40)
-    elif slot == 8:
+    elif slot == 9:
         clear_px(rgb, 6, 10, 20)
         draw_border(rgb, 18, 38, 68)
         cr, cg, cb = (35, 225, 85) if auto_loop else (255, 165, 20)
@@ -383,11 +396,11 @@ def render_menu(
         for x in range(1, fill + 1):
             set_px(rgb, x, 15, 35, 225, 85)
     else:
-        dots = [2, 3, 4, 5, 6, 7, 8, 10, 11, 12]
+        dots = [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13]
         for i, dx in enumerate(dots):
             if i == slot:
                 set_px(rgb, dx, 15, 255, 220, 40)
-            elif i < 7:
+            elif i < 8:
                 set_px(rgb, dx, 15, 55, 65, 90)
             else:
                 set_px(rgb, dx, 15, 35, 85, 105)
@@ -402,7 +415,7 @@ def render_launch(painting_idx: int = 0, step: int = 2) -> list[tuple[int, int, 
     else:
         draw_border(rgb, 255, 215, 30)
     fill_rect(rgb, 2, 4, 13, 11, 6, 6, 14)
-    draw_small_digit(rgb, 4, 5, (painting_idx % 3) + 1, 255, 255, 255)
+    draw_small_digit(rgb, 4, 5, (painting_idx % 8) + 1, 255, 255, 255)
     for y in range(5, 10):
         set_px(rgb, 9, y, 40, 255, 90)
     for y in range(6, 9):
@@ -603,12 +616,13 @@ def main() -> None:
         ("05c_menu_5_dusjagr_quad.png", render_menu(4, step=4)),
         ("05d_menu_6_tesla_sig.png", render_menu(5, step=4)),
         ("05e_menu_7_ribbon.png", render_menu(6, step=4)),
+        ("05f_menu_8_logo_mikro.png", render_menu(7, step=4)),
         ("06_menu_blueprint.png", render_menu(0, step=4, show_blueprint=True, preview_mask=tree_mask)),
-        ("07_menu_4_home.png", render_menu(7, step=4)),
-        ("08_menu_5_autoloop.png", render_menu(8, step=4, auto_loop=True, cooldown_frac=0.58)),
-        ("09_menu_6_sonify_pent.png", render_menu(9, step=4, sonify_mode=1)),
-        ("10_menu_6_sonify_raw.png", render_menu(9, step=4, sonify_mode=2)),
-        ("11_menu_6_sonify_off.png", render_menu(9, step=4, sonify_mode=0)),
+        ("07_menu_4_home.png", render_menu(8, step=4)),
+        ("08_menu_5_autoloop.png", render_menu(9, step=4, auto_loop=True, cooldown_frac=0.58)),
+        ("09_menu_6_sonify_pent.png", render_menu(10, step=4, sonify_mode=1)),
+        ("10_menu_6_sonify_raw.png", render_menu(10, step=4, sonify_mode=2)),
+        ("11_menu_6_sonify_off.png", render_menu(10, step=4, sonify_mode=0)),
         ("12_launch.png", render_launch(0, step=2)),
         ("13_homing.png", render_homing(step=2, home_step=7, home_total=12)),
         ("14_painting.png", render_painting(tree_mask, step=4)),
